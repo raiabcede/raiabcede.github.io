@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refund Policy - Browser Locker Extension</title>
+
+  <!--
+    - favicon
+  -->
+  <link rel="apple-touch-icon" sizes="57x57" href="/assets/images/favicons/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/assets/images/favicons/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/assets/images/favicons/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/assets/images/favicons/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/assets/images/favicons/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/assets/images/favicons/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/assets/images/favicons/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/assets/images/favicons/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192"  href="/assets/images/favicons/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicons/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png">
+  <link rel="manifest" href="/assets/images/favicons/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/assets/images/favicons/ms-icon-144x144.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: hsl(0, 0%, 7%) !important;
+      color: hsl(0, 0%, 98%) !important;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+
+    .privacy-policy-container {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 0 15px;
+      display: block;
+      visibility: visible;
+    }
+
+    .privacy-policy-content {
+      background: hsl(240, 2%, 12%) !important;
+      border: 1px solid hsl(0, 0%, 22%) !important;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
+      display: block;
+      visibility: visible;
+    }
+
+    .privacy-policy-content h1 {
+      color: hsl(0, 0%, 98%) !important;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: capitalize;
+      display: block;
+      visibility: visible;
+    }
+
+    .privacy-policy-content .intro {
+      color: hsl(0, 0%, 84%) !important;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      display: block;
+      visibility: visible;
+    }
+
+    .privacy-policy-content section {
+      margin-bottom: 30px;
+      display: block;
+      visibility: visible;
+    }
+
+    .privacy-policy-content h2 {
+      color: hsl(0, 0%, 98%) !important;
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid hsl(0, 0%, 22%);
+      position: relative;
+      display: block;
+      visibility: visible;
+    }
+
+    .privacy-policy-content h2::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: #E3242B;
+      border-radius: 2px;
+    }
+
+    .privacy-policy-content p {
+      color: hsl(0, 0%, 84%) !important;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      display: block;
+      visibility: visible;
+    }
+
+    .privacy-policy-content ul {
+      margin-left: 20px;
+      margin-bottom: 15px;
+      display: block;
+      visibility: visible;
+    }
+
+    .privacy-policy-content li {
+      color: hsl(0, 0%, 84%) !important;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 8px;
+      list-style: disc;
+      display: list-item;
+      visibility: visible;
+    }
+
+    .privacy-policy-content .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #E3242B;
+      font-size: 14px;
+      text-decoration: none;
+      margin-top: 30px;
+      transition: 0.25s ease;
+    }
+
+    .privacy-policy-content .back-link:hover {
+      color: hsl(0, 0%, 84%);
+    }
+
+    @media (min-width: 580px) {
+      .privacy-policy-container {
+        margin: 80px auto;
+        padding: 0 30px;
+      }
+
+      .privacy-policy-content {
+        padding: 40px;
+      }
+
+      .privacy-policy-content h1 {
+        font-size: 32px;
+      }
+
+      .privacy-policy-content h2 {
+        font-size: 24px;
+      }
+
+      .privacy-policy-content .intro,
+      .privacy-policy-content p,
+      .privacy-policy-content li {
+        font-size: 15px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .privacy-policy-content {
+        padding: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="privacy-policy-container">
+    <article class="privacy-policy-content">
+      <h1>Refund Policy</h1>
+
+      <p class="intro">
+        Last updated: December 8, 2026. This policy applies to all paid purchases of the Browser Locker Extension. We want you to be happy with your purchase, and if you are not, we will make it right.
+      </p>
+
+      <section>
+        <h2>Payment Processor</h2>
+        <p>
+          All payments are processed by Dodo Payments, which acts as our Merchant of Record. Dodo Payments handles billing, taxes, invoicing, and the issuing of refunds on our behalf. Your payment details are handled by Dodo Payments and are never stored by this extension.
+        </p>
+      </section>
+
+      <section>
+        <h2>Refund Eligibility</h2>
+        <p>
+          You may request a full refund within 14 days of your purchase if:
+        </p>
+        <ul>
+          <li>The extension does not work as described</li>
+          <li>You were charged more than once for the same purchase</li>
+          <li>You were charged after cancelling a subscription</li>
+          <li>You are not satisfied with the product for any reason</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Non-Refundable Cases</h2>
+        <ul>
+          <li>Requests made more than 14 days after the purchase date</li>
+          <li>Subscription periods that have already ended</li>
+          <li>Purchases where the refund policy has been abused (for example, repeated purchase and refund cycles)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Subscriptions</h2>
+        <p>
+          If you are on a subscription, you may cancel at any time. Cancelling stops future charges, and you keep access until the end of the current billing period. Renewal charges may be refunded if requested within 14 days of the renewal date.
+        </p>
+      </section>
+
+      <section>
+        <h2>How to Request a Refund</h2>
+        <ul>
+          <li>Contact the developer via the Chrome Web Store listing, or reply to the receipt email sent by Dodo Payments</li>
+          <li>Include the email used at checkout and your order or invoice ID</li>
+          <li>Briefly state the reason for your request</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Processing Time</h2>
+        <p>
+          Approved refunds are issued through Dodo Payments to your original payment method, usually within 5&ndash;10 business days. The exact time depends on your bank or card provider. Once refunded, access to paid features is removed.
+        </p>
+      </section>
+
+      <section>
+        <h2>Chargebacks</h2>
+        <p>
+          Please contact us before opening a dispute with your bank. Most issues can be resolved quickly through a direct refund.
+        </p>
+      </section>
+
+      <section>
+        <h2>Changes to This Policy</h2>
+        <p>
+          This policy may be updated from time to time. Changes apply only to purchases made after the update date shown above.
+        </p>
+      </section>
+
+      <a href="/" class="back-link">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Back to Home</span>
+      </a>
+    </article>
+  </main>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
