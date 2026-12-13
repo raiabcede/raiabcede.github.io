@@ -1554,6 +1554,15 @@ main, .footer {
   color: var(--white-90);
 }
 
+.showcase-item small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; opacity: .6; }
+.showcase-note { text-align: center; margin: -8px 0 28px; opacity: .7; }
+.showcase-more { text-align: center; margin-top: 36px; }
+.showcase-more summary { list-style: none; cursor: pointer; display: inline-flex; }
+.showcase-more summary::-webkit-details-marker { display: none; }
+.showcase-more[open] summary { display: none; }
+.showcase-more .showcase-grid { text-align: left; }
+.showcase-less { margin-top: 36px; display: inline-flex; }
+
 
 /*-----------------------------------*\
   #FAQ
