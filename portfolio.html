@@ -41,7 +41,7 @@
   <!-- NAVBAR -->
   <header class="header" id="header">
     <nav class="nav container">
-      <a href="#hero" class="nav-logo nav-logo-word">Abcede</a>
+      <a href="#hero" class="nav-logo"><img src="./assets/images/logo-ink.svg" alt="Ryan Abcede" class="nav-logo-img"></a>
       <ul class="nav-list">
         <li><a href="#about" class="nav-link active" data-nav-link>About</a></li>
         <li><a href="#skills" class="nav-link" data-nav-link>Skills</a></li>
@@ -114,16 +114,16 @@
 
       <div class="ea-splash" aria-hidden="true">
         <p>Full-Stack Developer <span style="color:var(--accent)">/</span> Software Engineer</p>
-        <svg viewBox="0 23 1000 414">
+        <svg viewBox="0 40 1000 360">
           <!-- outline from the silhouette, so overlapping contours inside a letter never show -->
           <filter id="ea-outline"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="in"/><feComposite in="SourceGraphic" in2="in" operator="out"/></filter>
           <g class="outline" text-anchor="middle" filter="url(#ea-outline)">
-            <text x="500" y="255" font-size="300" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
-            <text x="500" y="424" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
+            <text x="500" y="200" font-size="180" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
+            <text x="500" y="370" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
           </g>
           <g class="fill" text-anchor="middle">
-            <text x="500" y="255" font-size="300" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
-            <text x="500" y="424" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
+            <text x="500" y="200" font-size="180" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
+            <text x="500" y="370" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
           </g>
         </svg>
       </div>
@@ -140,36 +140,11 @@
           <p>I've been building and shipping production systems even before AI-assisted workflows became common, and now I use AI tools like Cursor and Claude Code to improve speed and efficiency, backed by a strong foundation in writing and understanding code.</p>
           <p>I'd be glad to contribute and bring value to your team.</p>
         </div>
-        <div class="info-cards">
-          <div class="info-card">
-            <div class="info-card-icon"><ion-icon name="mail-outline"></ion-icon></div>
-            <div class="info-card-content">
-              <span class="info-card-label">Email</span>
-              <a href="mailto:rai@abcede.dev">rai@abcede.dev</a>
-            </div>
-          </div>
-          <div class="info-card">
-            <div class="info-card-icon"><ion-icon name="call-outline"></ion-icon></div>
-            <div class="info-card-content">
-              <span class="info-card-label">Phone</span>
-              <a href="tel:+639760023670">+63 976 0023 670</a>
-            </div>
-          </div>
-          <div class="info-card">
-            <div class="info-card-icon"><ion-icon name="location-outline"></ion-icon></div>
-            <div class="info-card-content">
-              <span class="info-card-label">Location</span>
-              <span>Cagayan de Oro City, Philippines</span>
-            </div>
-          </div>
-          <div class="info-card">
-            <div class="info-card-icon"><ion-icon name="globe-outline"></ion-icon></div>
-            <div class="info-card-content">
-              <span class="info-card-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank">ryan-abcede</a>
-            </div>
-          </div>
-        </div>
+        <dl class="about-facts">
+          <div><dt>Based in</dt><dd>Cagayan de Oro, PH</dd></div>
+          <div><dt>Experience</dt><dd><span id="years-fact">9+</span> years</dd></div>
+          <div><dt>Focus</dt><dd>Full-stack, SaaS, automation</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -1597,40 +1572,17 @@
     </script>
 
     <!-- CONTACT -->
-    <section class="section section-alt" id="contact">
+    <section class="section contact-ink" id="contact">
       <div class="container">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="section-subtitle-line"></div>
-        <div class="info-cards">
-          <div class="info-card">
-            <div class="info-card-icon"><ion-icon name="mail-outline"></ion-icon></div>
-            <div class="info-card-content">
-              <span class="info-card-label">Email</span>
-              <a href="mailto:rai@abcede.dev">rai@abcede.dev</a>
-            </div>
-          </div>
-          <div class="info-card">
-            <div class="info-card-icon"><ion-icon name="call-outline"></ion-icon></div>
-            <div class="info-card-content">
-              <span class="info-card-label">Phone</span>
-              <a href="tel:+639760023670">+63 976 0023 670</a>
-            </div>
-          </div>
-          <div class="info-card">
-            <div class="info-card-icon"><ion-icon name="logo-linkedin"></ion-icon></div>
-            <div class="info-card-content">
-              <span class="info-card-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank">ryan-abcede</a>
-            </div>
-          </div>
-          <div class="info-card">
-            <div class="info-card-icon"><ion-icon name="logo-facebook"></ion-icon></div>
-            <div class="info-card-content">
-              <span class="info-card-label">Facebook</span>
-              <a href="https://www.facebook.com/raiddto/" target="_blank">raiddto</a>
-            </div>
-          </div>
-        </div>
+        <p class="contact-eyebrow">Get in touch</p>
+        <h2 class="contact-title">Got a project? Let's talk.</h2>
+        <a class="contact-email" href="mailto:rai@abcede.dev">rai@abcede.dev</a>
+        <ul class="contact-list">
+          <li><span>Phone</span><a href="tel:+639760023670">+63 976 0023 670</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank" rel="noreferrer">ryan-abcede</a></li>
+          <li><span>Facebook</span><a href="https://www.facebook.com/raiddto/" target="_blank" rel="noreferrer">raiddto</a></li>
+          <li><span>Location</span><span>Cagayan de Oro City, Philippines</span></li>
+        </ul>
       </div>
     </section>
 
@@ -1650,6 +1602,7 @@
       <ul class="footer-social">
         <li><a href="https://www.facebook.com/raiddto/" target="_blank" title="Facebook"><ion-icon name="logo-facebook"></ion-icon></a></li>
         <li><a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank" title="Google Play Store"><ion-icon name="logo-google-playstore"></ion-icon></a></li>
+        <li><a href="https://chromewebstore.google.com/search/abcede" target="_blank" rel="noreferrer" title="Chrome Extensions" aria-label="Chrome Extensions"><ion-icon name="logo-chrome"></ion-icon></a></li>
         <li><a href="https://www.onlinejobs.ph/jobseekers/info/683689" target="_blank" title="OnlineJobs.ph"><ion-icon name="earth-outline"></ion-icon></a></li>
         <li><a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank" title="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a></li>
       </ul>
@@ -1683,6 +1636,7 @@
     document.getElementById('years-experience').textContent = yrs;
     document.getElementById('years-exp').textContent = yrs;
     document.getElementById('years-about').textContent = years - 1;
+    document.getElementById('years-fact').textContent = yrs;
   </script>
   <script>
     const now = new Date();

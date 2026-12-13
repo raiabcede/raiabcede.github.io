@@ -2090,3 +2090,23 @@ body::-webkit-scrollbar-thumb:hover {
 .custom-select-trigger.placeholder { color: rgba(23,20,18,0.5); }
 .ea-desc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
+
+.nav-logo-img { display: block; height: 36px; width: auto; }
+
+/* About: quick facts instead of a second set of contact cards */
+.about-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 40px; border-top: 1px solid var(--border); }
+.about-facts > div { padding: 18px 20px 0 0; }
+.about-facts dt { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-50); margin-bottom: 6px; }
+.about-facts dd { font-size: 16px; font-weight: 500; color: var(--white); }
+
+/* Contact: the page's dark ending, the email set big like the hero name */
+.contact-ink { background: var(--white); color: var(--bg-primary); }
+.contact-eyebrow { font-family: var(--ff-mono); font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent-light); }
+.contact-title { margin-top: 12px; font-size: clamp(22px, 3vw, 32px); font-weight: 500; color: var(--bg-primary); }
+.contact-email { display: inline-block; margin-top: 16px; font-family: var(--ff-serif); font-weight: 900; font-size: clamp(36px, 8.5vw, 120px); line-height: 1; letter-spacing: -0.02em; color: var(--accent-light); overflow-wrap: anywhere; transition: color 0.3s; }
+.contact-email:hover { color: var(--bg-primary); }
+.contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 56px; border-top: 1px solid rgba(246,244,240,0.2); }
+.contact-list li { padding: 18px 20px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+.contact-list li > span:first-child { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(246,244,240,0.6); }
+.contact-list a { color: var(--bg-primary); text-decoration: underline; text-decoration-color: rgba(246,244,240,0.3); text-underline-offset: 4px; }
+.contact-list a:hover { color: var(--accent-light); }

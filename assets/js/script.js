@@ -83,11 +83,21 @@ function renderProjects() {
 }
 
 let sentinel = null;
+// Jumping to a section (#contact...) smooth-scrolls past the sentinel; revealing cards then would push the target away
+let jumping = false, jumpTimer;
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[href^="#"]')) return;
+  jumping = true;
+  clearTimeout(jumpTimer);
+  jumpTimer = setTimeout(() => { jumping = false; }, 1500); // ponytail: fallback where 'scrollend' is missing (older Safari)
+});
+window.addEventListener('scrollend', () => { jumping = false; });
+
 if (filterItems.length) {
   sentinel = document.createElement('div');
   filterItems[0].parentElement.after(sentinel);
   const io = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
+    if (!entries[0].isIntersecting || jumping) return;
     shown += BATCH;
     renderProjects();
     io.unobserve(sentinel); io.observe(sentinel); // re-check: sentinel may still be in view on tall screens
