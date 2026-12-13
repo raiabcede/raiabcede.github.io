@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png">
-  <meta name="theme-color" content="#0d0d0d">
+  <meta name="theme-color" content="#f6f4f0">
 
   <link rel="stylesheet" href="../assets/css/style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=IBM+Plex+Mono&family=Inter:wght@500;700;900&family=Inter+Tight:wght@900&display=swap" rel="stylesheet">
 
   <style>
     .resume-page-header {
@@ -150,7 +150,7 @@
     .cert-overlay { position: absolute; inset: 0; background: rgba(227,36,43,0.55); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; color: #fff; font-size: 2rem; }
     .cert-card:hover .cert-overlay { opacity: 1; }
     .cert-info { padding: 10px 14px 12px; display: flex; flex-direction: column; flex: 1; }
-    .cert-name { font-size: 0.82rem; font-weight: 600; margin: 0 0 auto; padding-bottom: 8px; line-height: 1.3; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .cert-name { font-size: 0.82rem; font-weight: 600; margin: 0 0 auto; padding-bottom: 8px; line-height: 1.3; color: var(--white); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .cert-date-label { font-size: 0.7rem; color: #777; font-weight: 400; display: block; }
     .award-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; margin-top: 20px; }
     .award-card { position: relative; }
@@ -244,7 +244,7 @@
 
     <div class="resume-page-header" id="resume">
       <div class="container">
-        <img src="../assets/images/my-avatar.png" alt="Ryan Abcede" class="resume-avatar" id="resumeAvatar">
+        <img src="../assets/images/my-avatar1.png" alt="Ryan Abcede" class="resume-avatar" id="resumeAvatar">
         <h1>Ryan Abcede</h1>
         <p class="hero-title">Full-Stack Developer &bull; Systems Administrator</p>
         <div class="header-actions" style="margin-top:20px;">
@@ -774,7 +774,7 @@
     <button id="lightbox-close" aria-label="Close"><ion-icon name="close-outline"></ion-icon></button>
     <button class="lightbox-nav" id="lightbox-prev"><ion-icon name="chevron-back-outline"></ion-icon></button>
     <button class="lightbox-nav" id="lightbox-next"><ion-icon name="chevron-forward-outline"></ion-icon></button>
-    <img id="lightbox-img" src="../assets/images/my-avatar.png" alt="">
+    <img id="lightbox-img" src="../assets/images/my-avatar1.png" alt="">
     <div id="lb-toolbar">
       <button id="lb-zoom-out" title="Zoom Out"><ion-icon name="remove-outline"></ion-icon></button>
       <input type="range" id="lb-zoom-bar" min="100" max="800" step="10" value="100">
@@ -831,7 +831,7 @@
 
     document.getElementById('resumeAvatar').addEventListener('click', () => {
       certIdx = -1;
-      lightboxImg.src = '../assets/images/my-avatar.png';
+      lightboxImg.src = '../assets/images/my-avatar1.png';
       lightboxCaption.textContent = '';
       prevBtn.classList.remove('visible');
       nextBtn.classList.remove('visible');

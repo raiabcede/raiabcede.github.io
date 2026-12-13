@@ -25,23 +25,23 @@
   <link rel="manifest" href="/assets/images/favicons/manifest.json">
   <meta name="msapplication-TileColor" content="#ffffff">
   <meta name="msapplication-TileImage" content="/assets/images/favicons/ms-icon-144x144.png">
-  <meta name="theme-color" content="#0d0d0d">
+  <meta name="theme-color" content="#f6f4f0">
 
   <link rel="stylesheet" href="./assets/css/style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=IBM+Plex+Mono&family=Inter:wght@500;700;900&family=Inter+Tight:wght@900&display=swap" rel="stylesheet">
 </head>
 
 <body>
+  <script>document.body.classList.add('ea-js')</script>
 
-  <canvas id="bg-canvas"></canvas>
 
   <!-- NAVBAR -->
   <header class="header" id="header">
     <nav class="nav container">
-      <a href="#hero" class="nav-logo"><img src="./assets/images/favicons/ms-icon-310x310.png" alt="Ryan Abcede" width="32"></a>
+      <a href="#hero" class="nav-logo nav-logo-word">Abcede</a>
       <ul class="nav-list">
         <li><a href="#about" class="nav-link active" data-nav-link>About</a></li>
         <li><a href="#skills" class="nav-link" data-nav-link>Skills</a></li>
@@ -62,41 +62,70 @@
   <main>
 
     <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="hero-container container">
-        <div class="hero-content">
-          <p class="hero-greeting">Hello, I'm</p>
-          <h1 class="hero-name">Ryan<br>Abcede</h1>
-          <p class="hero-title">Full-Stack Developer &bull; Software Engineer</p>
-          <p class="hero-description mb-4">
-            A passionate and versatile developer with <span id="years-exp">7+</span> years of experience building websites, web applications, mobile apps, and custom software solutions. Creator of
-            <a href="https://chromewebstore.google.com/search/abcede" target="_blank">Chrome extensions</a> and
-            <a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank">Lazy Corgi</a>, a mobile app and game development brand focused on creating fun and useful digital experiences.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">Get In Touch <ion-icon name="arrow-forward-outline"></ion-icon></a>
-            <a href="#portfolio" class="btn btn-outline">See My Work</a>
+    <!-- HERO (Elias editorial hero, see assets/js/elias.js) -->
+    <section class="ea-hero" id="hero" aria-label="Ryan Abcede">
+      <div class="container ea-stage">
+        <h1 class="ea-name">
+          <span class="ea-name-first" data-split>Ryan</span>
+          <span class="ea-name-last" data-split data-reverse>Abcede</span>
+        </h1>
+
+        <div class="ea-grid">
+          <div class="ea-intro">
+            <p class="ea-roles ea-reveal" style="transition-delay:.8s">Full-Stack Developer <span>/</span> Software Engineer</p>
+            <p class="ea-headline">
+              <span class="ea-reveal" style="transition-delay:.9s">Hello, I'm Ryan.</span>
+              <span class="ea-reveal" style="transition-delay:.99s">I build fun and</span>
+              <span class="ea-reveal" style="transition-delay:1.08s">useful software.</span>
+            </p>
+            <hr class="ea-rule">
+            <p class="ea-desc ea-reveal" style="transition-delay:1.35s">A versatile developer with <span id="years-exp">7+</span> years building websites, web apps, mobile apps, and custom software. Creator of
+              <a href="https://chromewebstore.google.com/search/abcede" target="_blank">Chrome extensions</a> and
+              <a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank">Lazy Corgi</a>.</p>
+            <div class="hero-actions ea-reveal" style="transition-delay:1.45s">
+              <a href="#contact" class="btn btn-primary">Get In Touch <ion-icon name="arrow-forward-outline"></ion-icon></a>
+              <a href="#portfolio" class="btn btn-outline">See My Work</a>
+            </div>
+            <div class="ea-stats ea-reveal" style="transition-delay:1.55s">
+              <div><b id="years-experience">7+</b><span>Years</span></div>
+              <div><b>40+</b><span>Projects</span></div>
+              <div><b>20+</b><span>Clients</span></div>
+            </div>
+            <ul class="ea-socials ea-reveal" style="transition-delay:1.7s" aria-label="Social links">
+              <li><a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li class="sep" aria-hidden="true">/</li>
+              <li><a href="https://www.facebook.com/raiddto/" target="_blank" rel="noreferrer">Facebook</a></li>
+              <li class="sep" aria-hidden="true">/</li>
+              <li><a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank" rel="noreferrer">Play Store</a></li>
+            </ul>
           </div>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <span class="hero-stat-number" id="years-experience">7+</span>
-              <span class="hero-stat-label">Years Experience</span>
-            </div>
-            <div class="hero-stat">
-              <span class="hero-stat-number">40+</span>
-              <span class="hero-stat-label">Projects Delivered</span>
-            </div>
-            <div class="hero-stat">
-              <span class="hero-stat-number">20+</span>
-              <span class="hero-stat-label">Happy Clients</span>
-            </div>
-          </div>
+
+          <figure class="ea-portrait">
+            <img src="./assets/images/my-avatar.png" alt="Ryan Abcede in a dark blazer and white shirt" width="1147" height="1371" fetchpriority="high">
+          </figure>
+
+          <section class="ea-pad ea-reveal" style="transition-delay:.7s" aria-label="A note to your project">
+            <p class="sr-only">Dear client, I will reply to your message within 24 hours, every time.</p>
+            <div class="ea-pad-inner" aria-hidden="true" data-letter></div>
+          </section>
         </div>
-        <div class="hero-image">
-          <div class="hero-avatar">
-            <img src="./assets/images/my-avatar.png" alt="Ryan Abcede" width="280">
-          </div>
-        </div>
+
+      </div>
+
+      <div class="ea-splash" aria-hidden="true">
+        <p>Full-Stack Developer <span style="color:var(--accent)">/</span> Software Engineer</p>
+        <svg viewBox="0 23 1000 414">
+          <!-- outline from the silhouette, so overlapping contours inside a letter never show -->
+          <filter id="ea-outline"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="in"/><feComposite in="SourceGraphic" in2="in" operator="out"/></filter>
+          <g class="outline" text-anchor="middle" filter="url(#ea-outline)">
+            <text x="500" y="255" font-size="300" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
+            <text x="500" y="424" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
+          </g>
+          <g class="fill" text-anchor="middle">
+            <text x="500" y="255" font-size="300" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
+            <text x="500" y="424" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
+          </g>
+        </svg>
       </div>
     </section>
 
@@ -1666,9 +1695,10 @@
     }, { passive: true });
     scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="./assets/js/bg3d.js"></script>
+
+
   <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/elias.js"></script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
