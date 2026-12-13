@@ -28,6 +28,7 @@
   <meta name="theme-color" content="#f6f4f0">
 
   <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -528,6 +529,7 @@
                 <label for="message">Tell Me About Your Project</label>
                 <textarea id="message" name="message" rows="5" required placeholder="Describe your idea, goals, features you need, timeline..."></textarea>
               </div>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtqm-kxcuLz3qb5"></div>
               <button type="submit" class="btn btn-primary btn-submit">
                 <ion-icon name="send-outline"></ion-icon> Send Project Inquiry
               </button>
@@ -625,7 +627,8 @@
       document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
     });
 
-    // Lead form - posts to FormSubmit (no backend). ponytail: first submit triggers a one-time activation email to rai@abcede.dev
+    // Lead form - posts to the Cloudflare Worker (worker/), which verifies Turnstile then forwards to FormSubmit.
+    const LEAD_ENDPOINT = 'https://lead-form.raiabcede.workers.dev';
     document.getElementById('leadForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const form = this;
@@ -638,7 +641,7 @@
       btn.disabled = true;
       btn.textContent = 'Sending...';
       try {
-        const res = await fetch('https://formsubmit.co/ajax/rai@abcede.dev', {
+        const res = await fetch(LEAD_ENDPOINT, {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
           body: data
@@ -650,10 +653,12 @@
           t.classList.add('placeholder');
         });
         btn.textContent = 'Sent! I\'ll reply within 24 hours.';
+        if (window.turnstile) turnstile.reset();
         setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 5000);
       } catch (err) {
         btn.innerHTML = original;
         btn.disabled = false;
+        if (window.turnstile) turnstile.reset();
         alert('Could not send. Please email rai@abcede.dev directly.');
       }
     });
