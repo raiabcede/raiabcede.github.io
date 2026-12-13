@@ -317,6 +317,8 @@ main, .footer {
   font-size: 16px;
   color: var(--white-50);
   max-width: 480px;
+  margin-bottom: 36px;
+  line-height: 1.8;
 }
 
 .hero-description a {
@@ -327,8 +329,6 @@ main, .footer {
 
 .hero-description a:hover {
   color: var(--accent);
-  margin-bottom: 36px;
-  line-height: 1.8;
 }
 
 .hero-actions {
@@ -1278,7 +1278,7 @@ main, .footer {
 
 .gallery-modal-image {
   max-width: 100%;
-  max-height: 80vh;
+  max-height: 72vh;
   object-fit: contain;
   border-radius: 12px;
 }
@@ -1293,6 +1293,10 @@ main, .footer {
   background: rgba(0,0,0,0.6);
   border-radius: 8px;
 }
+
+.gallery-modal-caption[href]::after { content: " \2197"; }
+
+.gallery-modal-caption[href]:hover { background: var(--accent); }
 
 .gallery-modal-close {
   position: absolute;

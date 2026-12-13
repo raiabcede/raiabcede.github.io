@@ -68,21 +68,43 @@ window.addEventListener('scroll', () => {
 const filterBtns = document.querySelectorAll('[data-filter-btn]');
 const filterItems = document.querySelectorAll('[data-filter-item]');
 
+// ponytail: hidden cards (display:none) never fetch their lazy images, so revealing in batches = loading on scroll
+const BATCH = 9;
+let filterValue = 'all';
+let shown = BATCH;
+
+function renderProjects() {
+  let count = 0;
+  filterItems.forEach(item => {
+    const match = filterValue === 'all' || filterValue === item.dataset.category;
+    item.classList.toggle('active', match && count++ < shown);
+  });
+  if (sentinel) sentinel.hidden = count <= shown;
+}
+
+let sentinel = null;
+if (filterItems.length) {
+  sentinel = document.createElement('div');
+  filterItems[0].parentElement.after(sentinel);
+  const io = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    shown += BATCH;
+    renderProjects();
+    io.unobserve(sentinel); io.observe(sentinel); // re-check: sentinel may still be in view on tall screens
+  }, { rootMargin: '300px' });
+  io.observe(sentinel);
+  renderProjects();
+}
+
 if (filterBtns.length) {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', function () {
-      const value = this.textContent.toLowerCase();
+      filterValue = this.textContent.toLowerCase();
+      shown = BATCH;
 
       filterBtns.forEach(b => b.classList.remove('active'));
       this.classList.add('active');
-
-      filterItems.forEach(item => {
-        if (value === 'all' || value === item.dataset.category) {
-          item.classList.add('active');
-        } else {
-          item.classList.remove('active');
-        }
-      });
+      renderProjects();
     });
   });
 }
@@ -108,6 +130,8 @@ document.addEventListener('DOMContentLoaded', function () {
         modalImage.src = img.src;
         modalImage.alt = img.alt;
         modalCaption.textContent = title + ' - ' + category;
+        const url = this.getAttribute('href');
+        if (url.startsWith('http')) modalCaption.href = url; else modalCaption.removeAttribute('href');
         galleryModal.classList.add('active');
         document.body.style.overflow = 'hidden';
       });
@@ -115,6 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function closeModal() {
       galleryModal.classList.remove('active');
+      modalCaption.removeAttribute('href'); // ponytail: certificates share this caption, so never leave a stale link
       document.body.style.overflow = '';
     }
 

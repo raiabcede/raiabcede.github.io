@@ -69,9 +69,8 @@
           <h1 class="hero-name">Ryan<br>Abcede</h1>
           <p class="hero-title">Full-Stack Developer &bull; Software Engineer</p>
           <p class="hero-description mb-4">
-            A passionate and versatile developer with <span>7+</span> years of experience building websites, web applications, mobile apps, and custom software solutions. Founder of 
-            <a href="https://hoana.cc" target="_blank">Hoana</a>, a community and HOA management platform,
-            <a href="https://chromewebstore.google.com/detail/browser-locker/maolicpkidohgkhhbfcdbkfbfpahfhmc">Browser Locker</a> a Chrome extension, and 
+            A passionate and versatile developer with <span id="years-exp">7+</span> years of experience building websites, web applications, mobile apps, and custom software solutions. Creator of
+            <a href="https://chromewebstore.google.com/search/abcede" target="_blank">Chrome extensions</a> and
             <a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank">Lazy Corgi</a>, a mobile app and game development brand focused on creating fun and useful digital experiences.
           </p>
           <div class="hero-actions">
@@ -80,7 +79,7 @@
           </div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span class="hero-stat-number">7+</span>
+              <span class="hero-stat-number" id="years-experience">7+</span>
               <span class="hero-stat-label">Years Experience</span>
             </div>
             <div class="hero-stat">
@@ -294,8 +293,73 @@
 
         <div class="project-grid">
 
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://rechsteiner.ca/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/rechsteiner.jpg" alt="Rechsteiner .ca" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Rechsteiner .ca</h3>
+                <p class="project-category">Web development</p>
+              </div>
+            </a>
+          </div>
+
           <div class="project-card active" data-filter-item data-category="applications">
-            <a href="#" class="project-link">
+            <a href="https://chromewebstore.google.com/search/abcede" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/chrome-extensions.jpg" alt="Chrome Extensions" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Chrome Extensions</h3>
+                <p class="project-category">Applications</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web design">
+            <a href="https://grant-transformers.com.au/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/grant.jpg" alt="Grant Transformers .com.au" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Grant Transformers .com.au</h3>
+                <p class="project-category">Web design</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://moretonbayapartments.com.au/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/moretonbay.jpg" alt="Moreton Bay Apartments .com.au" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Moreton Bay Apartments .com.au</h3>
+                <p class="project-category">Google Ads</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://rclprojects.ca/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/rclprojects.jpg" alt="RCL Projects .ca" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">RCL Projects .ca</h3>
+                <p class="project-category">Web development</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="applications">
+            <a href="https://floscale.ai/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/floscale.png" alt="Floscale AI" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -308,7 +372,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="applications">
-            <a href="#" class="project-link">
+            <a href="https://siftin.io/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/siftin.png" alt="Siftin IO" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -321,7 +385,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://hoana.cc/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/hoana.png" alt="Hoana" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -334,7 +398,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://impressionablekids.com.au/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/impressionablekids.png" alt="Impressionable Kids" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -347,7 +411,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="applications">
-            <a href="#" class="project-link">
+            <a href="https://chromewebstore.google.com/detail/browser-locker/maolicpkidohgkhhbfcdbkfbfpahfhmc" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/browser-locker.png" alt="Browser Locker" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -386,7 +450,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://www.lyfemarketing.com/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/lyfe.jpg" alt="Lyfe" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -394,6 +458,19 @@
               <div class="project-info">
                 <h3 class="project-title">Lyfe Marketing</h3>
                 <p class="project-category">Web design</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://noteandaccord.com/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/noteandaccord.jpg" alt="Note & Accord" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Note & Accord</h3>
+                <p class="project-category">Shopify</p>
               </div>
             </a>
           </div>
@@ -411,8 +488,21 @@
             </a>
           </div>
 
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://skaistumarituali.lv/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/skaistumarituali.jpg" alt="Skaistuma Rituali .lv" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Skaistuma Rituali .lv</h3>
+                <p class="project-category">Shopify</p>
+              </div>
+            </a>
+          </div>
+
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://cashforyourhouse.co.za/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/cash.jpg" alt="Cash" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -425,7 +515,20 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://madam.gent/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/madam.jpg" alt="Madam .gent" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Madam .gent</h3>
+                <p class="project-category">Shopify</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://swifthomes.co.za/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/swift.png" alt="Swift" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -438,7 +541,20 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://verseperfume.com/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/verseperfume.jpg" alt="Verse Perfume" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Verse Perfume</h3>
+                <p class="project-category">Shopify</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://aiscalerz.com/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/aiscalerz.png" alt="AI Scalerz" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -451,7 +567,20 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://www.numberc.com/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/numberc.jpg" alt="Number C" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Number C</h3>
+                <p class="project-category">Shopify</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://daijunconsulting.com/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/daijun.png" alt="Daijun Consulting" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -459,6 +588,19 @@
               <div class="project-info">
                 <h3 class="project-title">Daijun Consulting</h3>
                 <p class="project-category">Web development</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://www.crystaldripp.com/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/crystaldripp.jpg" alt="Crystal Dripp" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Crystal Dripp</h3>
+                <p class="project-category">Shopify</p>
               </div>
             </a>
           </div>
@@ -477,7 +619,20 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://sieradia.nl/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/sieradia.jpg" alt="Sieradia .nl" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Sieradia .nl</h3>
+                <p class="project-category">Shopify</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://growthmaximizer.com/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/growth.png" alt="GrowthMaximizer" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -490,7 +645,20 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://dorlosleep.com/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/dorlo.jpg" alt="Dorlo Sleep" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Dorlo Sleep</h3>
+                <p class="project-category">Shopify</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://www.sortitout.com/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/sortitout.png" alt="Sort It Out" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -503,7 +671,20 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://www.gcodeshop.com/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/gcode.jpg" alt="GCode Shop" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">GCode Shop</h3>
+                <p class="project-category">Shopify</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://exitmaximizer.com/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/exit.jpg" alt="Exit" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -511,6 +692,19 @@
               <div class="project-info">
                 <h3 class="project-title">Exit Maximizer .com</h3>
                 <p class="project-category">Web development</p>
+              </div>
+            </a>
+          </div>
+
+          <div class="project-card active" data-filter-item data-category="web development">
+            <a href="https://nyverawellness.com/" class="project-link" target="_blank" rel="noopener">
+              <figure class="project-thumb">
+                <img src="./assets/images/portfolio/nyvera.jpg" alt="Nyvera Wellness" loading="lazy">
+                <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
+              </figure>
+              <div class="project-info">
+                <h3 class="project-title">Nyvera Wellness</h3>
+                <p class="project-category">Shopify</p>
               </div>
             </a>
           </div>
@@ -607,7 +801,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://freelivingprop.co.za/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/free living.jpg" alt="Free Living" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -620,7 +814,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://kvell.net/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/kvell.jpg" alt="Kvell" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -646,7 +840,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://njvrattorneys.co.za/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/njvr.jpg" alt="NJVR" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -724,7 +918,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://mediterraneanfoods.com.au/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/medi.jpg" alt="Medi" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -737,7 +931,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://cch.care/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/cch.jpg" alt="CCH" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -750,7 +944,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://www.ddmilkportal.com.au/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/dd.jpg" alt="DD" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -763,7 +957,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://everclearspringwater.com.au/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/everclear.jpg" alt="Everclear" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -802,7 +996,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web development">
-            <a href="#" class="project-link">
+            <a href="https://peninsuladairies.com.au/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/peninsula dairies.jpg" alt="Peninsula Dairies" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -815,7 +1009,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://smsfoods.com.au/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/sms foods.jpg" alt="SMS Foods" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -854,7 +1048,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://www.federationdairy.com.au/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/federation dairy.jpg" alt="Federation Dairy" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -880,7 +1074,7 @@
           </div>
 
           <div class="project-card active" data-filter-item data-category="web design">
-            <a href="#" class="project-link">
+            <a href="https://www.topendsoftdrinks.com.au/" class="project-link" target="_blank" rel="noopener">
               <figure class="project-thumb">
                 <img src="./assets/images/portfolio/top end.jpg" alt="Top End" loading="lazy">
                 <div class="project-overlay"><ion-icon name="eye-outline"></ion-icon></div>
@@ -1441,7 +1635,7 @@
         <ion-icon name="close-outline"></ion-icon>
       </button>
       <img src="" alt="Gallery Image" class="gallery-modal-image">
-      <div class="gallery-modal-caption"></div>
+      <a class="gallery-modal-caption" target="_blank" rel="noopener"></a>
     </div>
     <button class="cert-modal-nav" id="cert-prev"><ion-icon name="chevron-back-outline"></ion-icon></button>
     <button class="cert-modal-nav" id="cert-next"><ion-icon name="chevron-forward-outline"></ion-icon></button>
