@@ -36,9 +36,15 @@ export default {
     data.delete('cf-turnstile-response');
     const res = await fetch(FORWARD, {
       method: 'POST',
-      headers: { Accept: 'application/json', Origin: origin, Referer: origin + '/' },
+      headers: { Accept: 'application/json', Origin: origin, Referer: origin + '/', 'User-Agent': 'abcede-lead-form' },
       body: data,
     });
-    return reply(res.ok ? 200 : 502, { ok: res.ok });
+    // FormSubmit answers 200 with success:"false" for things like "needs Activation", so check the body too.
+    const text = await res.text();
+    let out = {};
+    try { out = JSON.parse(text); } catch {}
+    const ok = res.ok && String(out.success) === 'true';
+    if (!ok) console.log('formsubmit', res.status, text.slice(0, 300));
+    return reply(ok ? 200 : 502, ok ? { ok } : { ok, error: 'forward', status: res.status, message: out.message || text.slice(0, 200) });
   },
 };
