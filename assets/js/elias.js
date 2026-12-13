@@ -122,6 +122,8 @@
     cur.classList.toggle('is-link', !!e.target.closest('a, button, input, select, textarea, label, [data-faq-toggle]'));
   }, { passive: true });
   document.addEventListener('pointerleave', () => { cur.style.opacity = 0; });
+  addEventListener('pointerdown', () => cur.classList.add('is-down'));
+  addEventListener('pointerup', () => cur.classList.remove('is-down'));
   (function loop() {
     rx += (x - rx) * 0.25; ry += (y - ry) * 0.25;
     dot.style.translate = `${x}px ${y}px`;
