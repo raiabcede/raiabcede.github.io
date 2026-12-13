@@ -1895,19 +1895,8 @@ body::-webkit-scrollbar-thumb:hover {
   order: -1;
 }
 
-.ea-portrait::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: 30%;
-  right: 0;
-  bottom: 0;
-  height: 62%;
-  border-radius: 10px 10px 0 0;
-  background: var(--bg-secondary);
-}
 
-.ea-portrait img { width: 80%; height: auto; }
+.ea-portrait img { width: 100%; height: auto; display: block; }
 
 .ea-roles {
   display: flex;
@@ -1965,7 +1954,6 @@ body::-webkit-scrollbar-thumb:hover {
   .ea-intro { position: relative; z-index: 3; padding: 20px 0 48px; }
   .ea-pad { position: relative; z-index: 3; padding: 16px 0 48px; }
   .ea-portrait { order: 0; margin: 0; }
-  .ea-portrait::before { display: none; }
   /* ponytail: wider than its column on purpose, the shoulders tuck behind the text columns */
   .ea-portrait img {
     position: absolute;
