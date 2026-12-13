@@ -483,6 +483,7 @@
             <ul class="contact-social">
               <li><a href="https://www.facebook.com/raiddto/" target="_blank" title="Facebook"><ion-icon name="logo-facebook"></ion-icon></a></li>
               <li><a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank" title="Google Play Store"><ion-icon name="logo-google-playstore"></ion-icon></a></li>
+              <li><a href="https://chromewebstore.google.com/search/abcede" target="_blank" rel="noreferrer" title="Chrome Extensions" aria-label="Chrome Extensions"><ion-icon name="logo-chrome"></ion-icon></a></li>
               <li><a href="https://www.onlinejobs.ph/jobseekers/info/683689" target="_blank" title="OnlineJobs.ph"><ion-icon name="earth-outline"></ion-icon></a></li>
               <li><a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank" title="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a></li>
             </ul>
@@ -624,25 +625,37 @@
       document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
     });
 
-    // Lead form - mailto fallback
-    document.getElementById('leadForm').addEventListener('submit', function(e) {
+    // Lead form - posts to FormSubmit (no backend). ponytail: first submit triggers a one-time activation email to rai@abcede.dev
+    document.getElementById('leadForm').addEventListener('submit', async function(e) {
       e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const projectType = document.getElementById('project-type').value;
-      const budget = document.getElementById('budget').value || 'Not specified';
-      const message = document.getElementById('message').value;
-
-      const subject = encodeURIComponent('Project Inquiry: ' + projectType + ' - ' + name);
-      const body = encodeURIComponent(
-        'Name: ' + name + '\n' +
-        'Email: ' + email + '\n' +
-        'Project Type: ' + projectType + '\n' +
-        'Budget: ' + budget + '\n\n' +
-        'Project Details:\n' + message
-      );
-
-      window.location.href = 'mailto:rai@abcede.dev?subject=' + subject + '&body=' + body;
+      const form = this;
+      const btn = form.querySelector('.btn-submit');
+      const original = btn.innerHTML;
+      const data = new FormData(form);
+      data.append('_subject', 'Project Inquiry: ' + data.get('project-type') + ' - ' + data.get('name'));
+      data.append('_replyto', data.get('email'));
+      data.append('_template', 'table');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/rai@abcede.dev', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        form.querySelectorAll('.custom-select-trigger').forEach(t => {
+          t.textContent = t.parentNode.querySelector('option[disabled]').textContent;
+          t.classList.add('placeholder');
+        });
+        btn.textContent = 'Sent! I\'ll reply within 24 hours.';
+        setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 5000);
+      } catch (err) {
+        btn.innerHTML = original;
+        btn.disabled = false;
+        alert('Could not send. Please email rai@abcede.dev directly.');
+      }
     });
 
     // FAQ toggle

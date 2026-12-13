@@ -1172,7 +1172,7 @@ main, .footer {
 }
 
 .scroll-top:hover {
-  background: var(--accent-light);
+  background: var(--white); /* same ink as .btn hover */
 }
 
 
@@ -1793,12 +1793,11 @@ body::-webkit-scrollbar-thumb:hover {
   z-index: -1;
   top: 50%;
   right: 22px;
-  width: 30px;
-  height: 30px;
-  margin: -15px -15px 0 0;
+  width: 220%; /* radius > button width, so the disc covers any pill, even the full-width submit */
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--white);
-  transform: scale(0);
+  transform: translate(50%, -50%) scale(0);
   transition: transform 0.65s var(--ease-ink);
 }
 
@@ -1806,7 +1805,7 @@ body::-webkit-scrollbar-thumb:hover {
 .btn:focus-visible { color: var(--on-accent); border-color: var(--white); transform: none; box-shadow: none; }
 .btn-primary:hover { background: var(--accent); }
 .btn:hover::before,
-.btn:focus-visible::before { transform: scale(16); }
+.btn:focus-visible::before { transform: translate(50%, -50%) scale(1); }
 .btn-outline { border-color: rgba(23,20,18,0.4); }
 
 /* Nav: wordmark + rolling uppercase labels (the twin label is added by elias.js) */
