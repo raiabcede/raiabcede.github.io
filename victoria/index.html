@@ -32,7 +32,7 @@
   nav button[aria-selected=true] .i { stroke-width:2.2; }
   .fab { position:fixed; right:18px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:6; width:60px; height:60px; border-radius:50%;
          border:0; background:var(--acc2); color:var(--acc); display:grid; place-items:center; box-shadow:0 6px 18px #13436b44; cursor:pointer; }
-  main { max-width:720px; margin:auto; padding:14px 12px; }
+  main { max-width:720px; margin:auto; padding:14px 12px 80px; } /* room so the + button never covers the last row */
   section[hidden] { display:none; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin-bottom:12px; }
   .card h2 { margin:0 0 8px; font-size:18px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
@@ -127,6 +127,27 @@
   .bar.ok { background:var(--ok); } .bar.warn { background:var(--warn); } .bar.bad { background:var(--bad); }
   /* ponytail: masked with CSS, not type=password, so password-manager extensions can't flip the field back to hidden */
   .pw { position:relative; display:block; margin-bottom:12px; }
+  /* loading: the logo's heartbeat draws itself, the triangle beats when the V lands; skeleton blocks shimmer */
+  .loader { display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px 0 22px; }
+  .loader svg { width:84px; height:73px; overflow:visible; }
+  .loader .tri { fill:var(--acc); transform-origin:60px 40px; animation:beat 1.6s ease-in-out infinite; }
+  .loader .beat { fill:none; stroke:var(--bg); stroke-width:8; stroke-linecap:round; stroke-linejoin:round;
+                  stroke-dasharray:100; stroke-dashoffset:100; animation:trace 1.6s ease-in-out infinite; }
+  @keyframes trace { 0% { stroke-dashoffset:100; opacity:1 } 60% { stroke-dashoffset:0; opacity:1 } 85%,100% { stroke-dashoffset:0; opacity:0 } }
+  @keyframes beat { 0%,30% { transform:scale(1) } 42% { transform:scale(1.07) } 55%,100% { transform:scale(1) } }
+  .sk { background:linear-gradient(90deg, #e3e9f0 25%, #f1f4f8 37%, #e3e9f0 63%); background-size:400% 100%; animation:shimmer 1.4s ease infinite; border-radius:10px; }
+  .sk.tile { border:0; min-height:104px; cursor:default; }
+  .sk.tile.wide { min-height:120px; }
+  .sk.line { height:14px; margin:12px 0; }
+  .sk.w40 { width:40%; height:18px; } .sk.w55 { width:55%; } .sk.w70 { width:70%; }
+  @keyframes shimmer { 0% { background-position:100% 0 } 100% { background-position:0 0 } }
+  @media (prefers-reduced-motion: reduce) {
+    .loader .tri, .sk { animation:none; }
+    .loader .beat { animation:none; stroke-dashoffset:0; }
+  }
+  .dev { display:flex; gap:12px; align-items:flex-start; }
+  .dev > .i { color:var(--acc); flex:none; margin-top:2px; }
+  .spin.dark { display:inline-block; vertical-align:middle; border-color:#13436b33; border-top-color:var(--acc); }
   .dbg { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
   .dbg input { width:96px; margin:0; text-align:center; }
   .dbg button { flex:1; }
@@ -155,7 +176,17 @@
 </head>
 <body>
 <header><div><img src="logo.svg" alt="" width="34" height="30" style="align-self:center"><p id="sub">Nanay's health log</p></div></header>
-<main id="main"><p class="mute">Loading…</p></main>
+<main id="main"><div class="loading" role="status" aria-live="polite">
+  <div class="loader">
+    <svg viewBox="0 0 120 104" aria-hidden="true">
+      <polygon class="tri" points="0,0 120,0 60,104"/>
+      <polyline class="beat" pathLength="100" points="24,30 36,30 43,20 60,66 77,20 84,30 96,30"/>
+    </svg>
+    <p class="mute">Loading Nanay's health log…</p>
+  </div>
+  <div class="tiles"><div class="sk tile wide"></div><div class="sk tile"></div><div class="sk tile"></div><div class="sk tile"></div><div class="sk tile"></div></div>
+  <div class="card"><div class="sk line w40"></div><div class="sk line"></div><div class="sk line w70"></div><div class="sk line w55"></div></div>
+</div></main>
 <button class="fab" aria-label="Add entry" onclick="quickAdd()"></button>
 <nav id="tabs"></nav>
 <dialog id="dlg"><form id="form" method="dialog"></form></dialog>
@@ -186,6 +217,8 @@ const ICONS = {
   alert: '<path d="M12 3l10 18H2zM12 10v4M12 17.5v.01"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  device: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  laptop: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
 };
@@ -250,7 +283,7 @@ const TYPES = {
 // bottom bar tabs, and pages reached from "More"
 const TABS = [['overview', 'home', 'Home'], ['bp', 'heart', 'BP'], ['meds', 'pill', 'Meds'], ['visit', 'hospital', 'Visits'], ['more', 'menu', 'More']];
 const MORE = [['vitals', 'thermo', 'Sugar, temp, oxygen, weight'], ['appt', 'calendar', 'Appointments'], ['note', 'note', 'Symptoms & notes'],
-  ['contact', 'phone', 'Doctors & contacts'], ['profile', 'id', 'Medical profile & allergies']];
+  ['contact', 'phone', 'Doctors & contacts'], ['profile', 'id', 'Medical profile & allergies'], ['devices', 'device', 'Devices']];
 const QUICK = [['rx', 'camera'], ['bp', 'heart'], ['dose', 'pill'], ['vitals', 'thermo'], ['note', 'note'], ['visit', 'hospital'], ['appt', 'calendar'], ['med', 'plus']];
 
 let entries = [], tab = location.hash.slice(1) || 'overview';
@@ -280,8 +313,13 @@ function bpLevel(d) {
 }
 const bpPill = d => { const l = bpLevel(d); return l ? `<span class="pill ${l[1]}">${l[0]}</span>` : ''; };
 
+// each browser gets a random id so the Devices page can tell phones apart
+// ponytail: getRandomValues, not randomUUID: randomUUID only exists on https/localhost, and the page is also opened over plain http (laragon, LAN)
+const DEVICE = localStorage.victoriaDevice ||= [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+const hdrs = (extra = {}) => ({ Authorization: 'Bearer ' + localStorage.getItem('victoriaKey'), 'X-Device': DEVICE, ...extra });
+
 async function api(method, path = '', body) {
-  const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + localStorage.getItem('victoriaKey'), 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+  const r = await fetch(API + path, { method, headers: hdrs({ 'Content-Type': 'application/json' }), body: body && JSON.stringify(body) });
   if (r.status === 401) { localStorage.removeItem('victoriaKey'); askKey('That key did not work. Try again.'); throw new Error('key'); }
   const j = await r.json();
   if (!j.ok) throw new Error(j.error || r.status);
@@ -298,9 +336,11 @@ function askKey(msg = '') {
     <button class="btn open" style="width:100%">Open health log</button></form>`;
 }
 
+const SKELETON = $('#main').innerHTML; // the loading screen in the HTML, reused for later loads
 async function load() {
   if (!localStorage.getItem('victoriaKey')) return askKey();
-  try { entries = (await api('GET')).entries; $('.fab').hidden = $('#tabs').hidden = false; render(); }
+  if (!entries.length) $('#main').innerHTML = SKELETON;
+  try { entries = (await api('GET')).entries; $('.fab').hidden = $('#tabs').hidden = false; render(); if (tab === 'devices') loadDevices(); }
   catch (err) { if (err.message !== 'key') $('#main').innerHTML = `<div class="card alert">Could not load (${e(err.message)}). Check your internet. <button class="btn small" onclick="load()">Retry</button></div>`; }
 }
 
@@ -446,6 +486,7 @@ function render() {
     appt: back + card('Appointments', 'appt', list('appt', of('appt').sort((a, b) => (a.data.status !== 'Upcoming') - (b.data.status !== 'Upcoming') || a.at.localeCompare(b.at)))),
     note: back + card('Symptoms & daily notes', 'note', list('note')),
     contact: back + card('Doctors & contacts', 'contact', list('contact')),
+    devices: back + devicesView(),
     profile: back + card('Medical profile', of('profile')[0] ? '' : 'profile', of('profile')[0]
       ? `<button class="btn small" onclick="edit(${of('profile')[0].id})">Edit</button><dl>${TYPES.profile.fields.filter(([k]) => prof[k]).map(([k, l]) => `<dt class="mute">${l}</dt><dd style="margin:0 0 10px;white-space:pre-wrap">${e(prof[k])}</dd>`).join('')}</dl>`
       : '<p class="empty">Add allergies, conditions, blood type: useful in the ER.</p>'),
@@ -458,7 +499,7 @@ function render() {
 const urls = {};
 let formPhotos = [], uploading = 0;
 async function photoUrl(k) {
-  return urls[k] ||= fetch(BASE + '/photos/' + k, { headers: { Authorization: 'Bearer ' + localStorage.getItem('victoriaKey') } })
+  return urls[k] ||= fetch(BASE + '/photos/' + k, { headers: hdrs() })
     .then(r => r.ok ? r.blob() : Promise.reject()).then(b => URL.createObjectURL(b)).catch(() => (delete urls[k], ''));
 }
 function hydrate(root = document) {
@@ -482,7 +523,7 @@ async function addPhotos(input) {
     uploading++; renderThumbs();
     try {
       const blob = await shrink(file);
-      const r = await fetch(BASE + '/photos', { method: 'POST', body: blob, headers: { Authorization: 'Bearer ' + localStorage.getItem('victoriaKey'), 'Content-Type': 'image/jpeg' } });
+      const r = await fetch(BASE + '/photos', { method: 'POST', body: blob, headers: hdrs({ 'Content-Type': 'image/jpeg' }) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || r.status);
       urls[j.key] = Promise.resolve(URL.createObjectURL(blob));
@@ -504,7 +545,51 @@ const photoBlock = () => `<div class="photos"><label style="margin-bottom:4px">P
   <input type="file" id="cam" accept="image/*" capture="environment" hidden onchange="addPhotos(this)">
   <input type="file" id="gal" accept="image/*" multiple hidden onchange="addPhotos(this)"></div>`;
 
-function go(id) { tab = id; history.replaceState(null, '', '#' + id); render(); scrollTo(0, 0); }
+function go(id) { tab = id; history.replaceState(null, '', '#' + id); render(); scrollTo(0, 0); if (id === 'devices') loadDevices(); }
+
+// ---- Devices (Rai only): every device and IP that used the health log ----
+let devices = null, devErr = '';
+async function loadDevices(force) {
+  const admin = sessionStorage.getItem('victoriaAdmin');
+  if (!admin || (devices && !force)) return;
+  try {
+    const r = await fetch(BASE + '/devices', { headers: hdrs({ 'X-Admin': admin }) });
+    const j = await r.json();
+    if (r.status === 403) { sessionStorage.removeItem('victoriaAdmin'); devErr = 'That is not Rai\'s key.'; devices = null; }
+    else if (!j.ok) throw new Error(j.error || r.status);
+    else { devices = j.devices; devErr = ''; }
+  } catch (err) { devErr = 'Could not load devices: ' + err.message; }
+  if (tab === 'devices') render();
+}
+function uaName(ua = '') {
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? (ua.match(/Android[^;]*;\s*([^;)]+?)(?:\sBuild|\))/)?.[1]?.trim() || 'Android phone')
+    : /Windows/.test(ua) ? 'Windows PC' : /Mac OS X/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux PC' : ua ? 'Unknown device' : 'No browser info';
+  const br = /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : '';
+  return { name: br ? `${os} · ${br}` : os, mobile: /iPhone|iPad|Android|Mobile/.test(ua) };
+}
+const fromUtc = t => { const d = new Date(t.replace(' ', 'T') + 'Z'); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+function devicesView() {
+  if (!sessionStorage.getItem('victoriaAdmin')) return `<form class="card" onsubmit="event.preventDefault(); const b=this.querySelector('.open'); b.disabled=true; b.innerHTML='<span class=spin></span>Checking…'; sessionStorage.setItem('victoriaAdmin', this.a.value.trim().toLowerCase()); devices=null; loadDevices(true)">
+    <h2>${I('lock')} Devices</h2><p class="mute">Only Rai can open this. Shows every phone and IP address that used the health log.</p>
+    ${devErr ? `<p class="alert" style="padding:8px;border-radius:8px">${e(devErr)}</p>` : ''}
+    <label for="a">Rai's key</label><span class="pw"><input id="a" name="a" type="text" class="masked" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <button type="button" aria-label="Show key" onclick="const show=this.previousElementSibling.classList.toggle('masked') === false; this.innerHTML=I(show?'eyeOff':'eye'); this.setAttribute('aria-label', show?'Hide key':'Show key')">${I('eye')}</button></span>
+    <button class="btn open" style="width:100%">Unlock devices</button></form>`;
+  if (!devices) return devErr ? `<div class="card alert">${e(devErr)} <button class="btn small" onclick="loadDevices(true)">Retry</button></div>` : `<div class="card"><p class="mute"><span class="spin dark"></span> Loading devices…</p></div>`;
+  const ok = devices.filter(d => d.allowed), bad = devices.filter(d => !d.allowed);
+  const ids = new Set(ok.map(d => d.device || d.ip)), ips = new Set(devices.map(d => d.ip));
+  const row = d => { const u = uaName(d.ua), me = d.device === DEVICE;
+    return `<li style="cursor:default"><div class="dev">${I(u.mobile ? 'device' : 'laptop')}<div>
+      <b>${e(u.name)}</b> ${me ? '<span class="pill ok">This phone</span>' : ''} ${d.allowed ? '' : `<span class="pill bad">Wrong key ×${d.hits}</span>`}
+      <div class="mute">${e(d.ip || 'Unknown IP')}${d.city || d.country ? ' · ' + e([d.city, d.country].filter(Boolean).join(', ')) : ''}</div>
+      <div class="mute">Last used ${fmt(fromUtc(d.last_seen))} · first ${fmt(fromUtc(d.first_seen))}${d.allowed ? ` · ${d.hits} request${d.hits === 1 ? '' : 's'}` : ''}</div></div></div></li>`; };
+  return `<div class="tiles">${tile('Devices', ids.size, 'with the right key', 'devices')}${tile('IP addresses', ips.size, 'seen', 'devices')}
+      ${tile('Wrong-key tries', bad.reduce((a, d) => a + d.hits, 0), bad.length ? '<span class="pill bad">Check below</span>' : 'None', 'devices', 'wide')}</div>
+    ${card('Devices with access', '', ok.length ? `<ul class="list">${ok.map(row).join('')}</ul>` : '<p class="empty">None yet.</p>')}
+    ${bad.length ? card('Wrong-key attempts', '', `<ul class="list">${bad.map(row).join('')}</ul>`) : ''}
+    <div class="row" style="gap:8px"><button class="btn ghost small" onclick="loadDevices(true)">Refresh</button>
+      <button class="btn ghost small" onclick="sessionStorage.removeItem('victoriaAdmin'); devices=null; render()">${I('lock')} Lock</button></div>`;
+}
 
 function quickAdd() {
   $('#form').innerHTML = `<h3>What do you want to log?</h3><div class="menu" style="grid-column:1/-1">

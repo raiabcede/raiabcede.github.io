@@ -9,6 +9,7 @@ database_name = "abcede"
 database_id = "e753fc78-4db1-4fb6-baba-7a58c413ff47"
 
 # Access key: `npx wrangler secret put VICTORIA_KEY` (local dev reads .dev.vars)
+# Devices page key (Rai only): `npx wrangler secret put ADMIN_KEY`
 
 # Prescription / document photos (JPEG, resized on the phone before upload)
 [[r2_buckets]]

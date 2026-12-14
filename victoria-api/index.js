@@ -5,6 +5,7 @@
 // DELETE /entries/:id
 // POST /entries/bulk     [{type, at, data}, ...]
 // DELETE /entries        everything
+// GET /devices           every device/IP that called the API; also needs `X-Admin: <ADMIN_KEY>`
 const ALLOWED = [
   'https://abcede.dev', 'https://www.abcede.dev', 'https://raiabcede.github.io',
   'http://localhost', 'http://raiabcede.github.io.test',
@@ -18,14 +19,25 @@ async function same(a, b) {
   return crypto.subtle.timingSafeEqual(x, y);
 }
 
+// remember who called: one row per device id + IP (+ whether the key was right)
+function logDevice(req, env, ctx, allowed) {
+  const device = (req.headers.get('X-Device') || '').slice(0, 64);
+  const ip = req.headers.get('CF-Connecting-IP') || '';
+  ctx.waitUntil(env.DB.prepare(
+    `INSERT INTO devices (device, ip, allowed, ua, country, city) VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT (device, ip, allowed) DO UPDATE SET last_seen = datetime('now'), hits = hits + 1, ua = excluded.ua`
+  ).bind(device, ip, allowed ? 1 : 0, (req.headers.get('User-Agent') || '').slice(0, 300), req.cf?.country || '', req.cf?.city || '')
+    .run().catch(e => console.log('device log', e.message)));
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const origin = req.headers.get('Origin') || '';
     const cors = {
       'Access-Control-Allow-Origin':
         ALLOWED.includes(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin) ? origin : ALLOWED[0],
       'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Device, X-Admin',
       'Vary': 'Origin',
     };
     const reply = (status, body) =>
@@ -33,9 +45,19 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
     const key = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
-    if (!env.VICTORIA_KEY || !key || !(await same(key, env.VICTORIA_KEY))) return reply(401, { ok: false, error: 'key' });
+    const allowed = !!env.VICTORIA_KEY && !!key && await same(key, env.VICTORIA_KEY);
+    logDevice(req, env, ctx, allowed);
+    if (!allowed) return reply(401, { ok: false, error: 'key' });
 
     const [, route, idStr] = new URL(req.url).pathname.split('/');
+
+    // devices list: locked with a second key only Rai has
+    if (route === 'devices') {
+      const admin = req.headers.get('X-Admin') || '';
+      if (!env.ADMIN_KEY || !admin || !(await same(admin, env.ADMIN_KEY))) return reply(403, { ok: false, error: 'admin' });
+      const { results } = await env.DB.prepare('SELECT * FROM devices ORDER BY last_seen DESC LIMIT 500').all();
+      return reply(200, { ok: true, devices: results });
+    }
 
     // photos: POST /photos (JPEG body) -> {key}; GET /photos/:key -> image
     // ponytail: photos removed from an entry stay in R2; add a cleanup if storage ever matters
