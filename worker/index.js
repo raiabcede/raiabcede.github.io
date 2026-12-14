@@ -1,7 +1,10 @@
-// Verifies Turnstile, then forwards the lead to FormSubmit.
+// Verifies Turnstile, then emails the lead via Cloudflare Email Sending (send_email binding in wrangler.toml).
+// FormSubmit was dropped: it rate-limits (429) Cloudflare Worker IPs.
 // Secret lives in Cloudflare: `npx wrangler secret put TURNSTILE_SECRET`
 const ALLOWED = ['https://abcede.dev', 'https://www.abcede.dev', 'https://raiabcede.github.io'];
-const FORWARD = 'https://formsubmit.co/ajax/rai@abcede.dev';
+const TO = 'rai@abcede.dev';
+const FROM = { email: 'leads@abcede.dev', name: 'abcede.dev lead form' };
+const FIELDS = ['name', 'email', 'project-type', 'budget', 'message'];
 
 export default {
   async fetch(req, env) {
@@ -33,18 +36,21 @@ export default {
     }).then(r => r.json());
     if (!check.success) return reply(403, { ok: false, error: 'captcha' });
 
-    data.delete('cf-turnstile-response');
-    const res = await fetch(FORWARD, {
-      method: 'POST',
-      headers: { Accept: 'application/json', Origin: origin, Referer: origin + '/', 'User-Agent': 'abcede-lead-form' },
-      body: data,
-    });
-    // FormSubmit answers 200 with success:"false" for things like "needs Activation", so check the body too.
-    const text = await res.text();
-    let out = {};
-    try { out = JSON.parse(text); } catch {}
-    const ok = res.ok && String(out.success) === 'true';
-    if (!ok) console.log('formsubmit', res.status, text.slice(0, 300));
-    return reply(ok ? 200 : 502, ok ? { ok } : { ok, error: 'forward', status: res.status, message: out.message || text.slice(0, 200) });
+    const get = k => String(data.get(k) || '').slice(0, 5000);
+    const email = get('email');
+    try {
+      await env.EMAIL.send({
+        to: TO,
+        from: FROM,
+        // ponytail: plain text only, so visitor input never lands in HTML
+        replyTo: /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) ? email : undefined,
+        subject: (get('_subject') || 'Project Inquiry: ' + get('name')).replace(/[\r\n]+/g, ' ').slice(0, 200),
+        text: FIELDS.map(k => `${k}: ${get(k)}`).join('\n\n'),
+      });
+      return reply(200, { ok: true });
+    } catch (e) {
+      console.log('email', e.code, e.message);
+      return reply(502, { ok: false, error: 'email', code: e.code });
+    }
   },
 };

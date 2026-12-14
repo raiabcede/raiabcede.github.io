@@ -1,3 +1,8 @@
 name = "lead-form"
 main = "index.js"
 compatibility_date = "2026-12-01"
+
+# Cloudflare Email Sending; locked to the one inbox it may send to.
+[[send_email]]
+name = "EMAIL"
+destination_address = "rai@abcede.dev"

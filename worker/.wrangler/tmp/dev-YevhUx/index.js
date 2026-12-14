@@ -3,7 +3,9 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 
 // index.js
 var ALLOWED = ["https://abcede.dev", "https://www.abcede.dev", "https://raiabcede.github.io"];
-var FORWARD = "https://formsubmit.co/ajax/rai@abcede.dev";
+var TO = "rai@abcede.dev";
+var FROM = { email: "leads@abcede.dev", name: "abcede.dev lead form" };
+var FIELDS = ["name", "email", "project-type", "budget", "message"];
 var index_default = {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -29,21 +31,22 @@ var index_default = {
       })
     }).then((r) => r.json());
     if (!check.success) return reply(403, { ok: false, error: "captcha" });
-    data.delete("cf-turnstile-response");
-    const res = await fetch(FORWARD, {
-      method: "POST",
-      headers: { Accept: "application/json", Origin: origin, Referer: origin + "/", "User-Agent": "abcede-lead-form" },
-      body: data
-    });
-    const text = await res.text();
-    let out = {};
+    const get = /* @__PURE__ */ __name((k) => String(data.get(k) || "").slice(0, 5e3), "get");
+    const email = get("email");
     try {
-      out = JSON.parse(text);
-    } catch {
+      await env.EMAIL.send({
+        to: TO,
+        from: FROM,
+        // ponytail: plain text only, so visitor input never lands in HTML
+        replyTo: /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) ? email : void 0,
+        subject: (get("_subject") || "Project Inquiry: " + get("name")).replace(/[\r\n]+/g, " ").slice(0, 200),
+        text: FIELDS.map((k) => `${k}: ${get(k)}`).join("\n\n")
+      });
+      return reply(200, { ok: true });
+    } catch (e) {
+      console.log("email", e.code, e.message);
+      return reply(502, { ok: false, error: "email", code: e.code });
     }
-    const ok = res.ok && String(out.success) === "true";
-    if (!ok) console.log("formsubmit", res.status, text.slice(0, 300));
-    return reply(ok ? 200 : 502, ok ? { ok } : { ok, error: "forward", status: res.status, message: out.message || text.slice(0, 200) });
   }
 };
 
@@ -65,7 +68,7 @@ var drainBody = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "drainBody");
 var middleware_ensure_req_body_drained_default = drainBody;
 
-// .wrangler/tmp/bundle-Gaug4n/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-BeKAsW/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default
 ];
@@ -96,7 +99,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-Gaug4n/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-BeKAsW/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;
