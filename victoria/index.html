@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Victoria · Health log</title>
+<meta name="theme-color" content="#13436B">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f2f5f8; --card:#fff; --ink:#14212e; --mute:#5d6b79; --line:#dde4ec; --acc:#13436B; --acc2:#F2A541;
+          --ok:#2f7a4a; --warn:#b7791f; --bad:#b42318; --r:14px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:17px/1.45 Figtree, system-ui, sans-serif; background:var(--bg); color:var(--ink);
+         padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
+           border-bottom:1px solid var(--line); }
+  header div { max-width:720px; margin:auto; display:flex; align-items:baseline; gap:10px; }
+  header h1 { margin:0; font-size:24px; }
+  header p { margin:0; color:var(--mute); font-size:15px; }
+  /* bottom tab bar: thumb reach on phones */
+  nav { position:fixed; bottom:0; left:0; right:0; z-index:6; background:#fff; border-top:1px solid var(--line);
+        display:flex; justify-content:center; padding-bottom:env(safe-area-inset-bottom); }
+  nav button { flex:1; max-width:140px; border:0; background:none; font:inherit; font-size:12px; font-weight:600; color:var(--mute);
+               padding:8px 2px 10px; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; min-height:60px; }
+  nav .i { width:26px; height:26px; }
+  nav button[aria-selected=true] { color:var(--acc); box-shadow:inset 0 3px 0 var(--acc2); }
+  nav button[aria-selected=true] .i { stroke-width:2.2; }
+  .fab { position:fixed; right:18px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:6; width:60px; height:60px; border-radius:50%;
+         border:0; background:var(--acc2); color:var(--acc); display:grid; place-items:center; box-shadow:0 6px 18px #13436b44; cursor:pointer; }
+  main { max-width:720px; margin:auto; padding:14px 12px; }
+  section[hidden] { display:none; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin-bottom:12px; }
+  .card h2 { margin:0 0 8px; font-size:18px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .grid { display:grid; gap:0 12px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
+  .big { font-size:48px; font-weight:700; line-height:1.05; letter-spacing:-1px; }
+  .mute { color:var(--mute); font-size:15px; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:99px; font-size:14px; font-weight:600; color:#fff; background:var(--mute); white-space:nowrap; }
+  .ok { background:var(--ok); } .warn { background:var(--warn); } .bad { background:var(--bad); }
+  .alert { background:#fdecea; border-color:#f5c2bd; color:var(--bad); font-weight:600; }
+  button.btn { font:inherit; font-weight:600; border:0; border-radius:12px; padding:12px 18px; min-height:48px; background:var(--acc); color:#fff; cursor:pointer; }
+  button.ghost { background:none; color:var(--acc); border:1.5px solid var(--acc); }
+  button.small { padding:8px 14px; min-height:40px; font-size:15px; }
+  button:active { transform:scale(.97); }
+  ul.list { list-style:none; margin:0 -14px; padding:0; }
+  ul.list li { padding:14px; border-top:1px solid var(--line); cursor:pointer; position:relative; }
+  ul.list li.tap { padding-right:34px; }
+  ul.list li.tap::after { content:'›'; position:absolute; right:14px; top:50%; transform:translateY(-50%); color:#b6c2ce; font-size:24px; }
+  ul.list li:active { background:#eaf0f6; }
+  .row { display:flex; justify-content:space-between; gap:4px 10px; align-items:center; flex-wrap:wrap; }
+  .menu button { display:flex; width:100%; align-items:center; gap:14px; text-align:left; background:none; border:0; border-top:1px solid var(--line);
+                 font:inherit; font-weight:600; padding:16px 4px; min-height:56px; color:var(--ink); cursor:pointer; }
+  .menu button:first-child { border-top:0; }
+  .menu button .i { color:var(--acc); flex:none; }
+  /* flat single-colour line icons */
+  .i { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle; }
+  .fab .i { width:30px; height:30px; stroke-width:2.6; }
+  .photos { grid-column:1/-1; margin-bottom:12px; }
+  .thumbs { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0; }
+  .thumbs img { width:84px; height:84px; object-fit:cover; border-radius:10px; border:1px solid var(--line); background:#e6ecf2; cursor:zoom-in; }
+  .thumbs.sm img { width:52px; height:52px; border-radius:8px; }
+  .thumb { position:relative; }
+  .thumb button { position:absolute; top:-6px; right:-6px; width:26px; height:26px; border-radius:50%; border:0; background:var(--ink); color:#fff; display:grid; place-items:center; padding:0; cursor:pointer; }
+  .thumb button .i { width:14px; height:14px; stroke-width:2.6; }
+  .photo-btns { display:flex; gap:8px; }
+  .photo-btns button { flex:1; display:flex; gap:8px; justify-content:center; align-items:center; }
+  #viewer { width:100%; height:100%; max-width:100%; max-height:100%; margin:0; background:#000; border-radius:0; place-items:center; }
+  #viewer[open] { display:grid; }
+  #viewer img { max-width:100%; max-height:100vh; }
+  /* forms: full-screen sheet on phones, sticky save bar */
+  dialog { border:0; padding:0; width:100%; max-width:560px; height:100%; max-height:100%; margin:0 auto; border-radius:0; background:var(--bg); }
+  @media (min-width:600px) { dialog { height:auto; max-height:92vh; margin:auto; border-radius:var(--r); } }
+  dialog::backdrop { background:#0006; }
+  /* quick-add: bottom sheet sized to its buttons, within thumb reach */
+  dialog.sheet { top:auto; height:auto; max-height:90vh; margin:auto auto 0; border-radius:20px 20px 0 0; }
+  dialog.sheet form { min-height:0; }
+  dialog.sheet h3 { padding-top:14px; }
+  dialog form { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; padding:0 16px; min-height:100%; align-content:start; }
+  dialog h3 { grid-column:1/-1; margin:0 -16px 12px; padding:calc(14px + env(safe-area-inset-top)) 16px 12px; font-size:20px;
+              position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:1; }
+  label { grid-column:1/-1; display:block; margin-bottom:12px; font-weight:600; font-size:15px; }
+  label.half { grid-column:auto; }
+  input, select, textarea { display:block; width:100%; margin-top:4px; font:inherit; font-size:18px; font-weight:400; padding:12px;
+                            min-height:50px; border:1px solid #cdd6e0; border-radius:12px; background:#fff; color:var(--ink); }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--acc); outline-offset:0; border-color:transparent; }
+  input, select { height:56px; }
+  input[type=number] { font-size:24px; font-weight:700; }
+  textarea { min-height:90px; }
+  .actions { grid-column:1/-1; display:flex; gap:8px; margin:8px -16px 0; padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+             position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--line); align-self:end; }
+  .actions .save { flex:1; }
+  .actions .del { background:none; color:var(--bad); border:1.5px solid var(--bad); }
+  .chips { grid-column:1/-1; display:flex; gap:6px; flex-wrap:wrap; margin:-6px 0 12px; }
+  /* dashboard */
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+  .tile { font:inherit; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px;
+          display:flex; flex-direction:column; gap:2px; color:var(--ink); cursor:pointer; min-height:104px; }
+  .tile.wide { grid-column:1/-1; }
+  .tile b { font-size:30px; line-height:1.1; letter-spacing:-.5px; }
+  .tile.wide b { font-size:40px; }
+  .tile .sub { font-size:14px; color:var(--mute); display:flex; align-items:center; gap:6px; }
+  .spark { width:60px; height:20px; }
+  .banner { display:flex; width:100%; align-items:center; gap:10px; font:inherit; font-weight:700; font-size:18px; text-align:left; cursor:pointer; }
+  .banner span:first-of-type { flex:1; }
+  .badge { position:absolute; margin-left:18px; margin-top:-4px; background:var(--bad); color:#fff; font-style:normal; font-size:11px; min-width:18px; height:18px; border-radius:9px; display:grid; place-items:center; }
+  nav button { position:relative; }
+  .okbtn { background:var(--ok) !important; display:inline-flex; align-items:center; gap:6px; }
+  .okbtn .i { width:20px; height:20px; stroke-width:2.6; }
+  li.missed { background:#fdf1f0; }
+  .miss { color:var(--bad); font-weight:700; font-size:15px; display:flex; align-items:center; gap:4px; }
+  .miss .i { width:18px; height:18px; }
+  .due { color:var(--warn); font-weight:700; font-size:15px; }
+  .slots { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  .slot { font-size:13px; padding:1px 8px; border-radius:99px; background:#eef2f6; color:var(--mute); display:inline-flex; align-items:center; gap:2px; }
+  .slot .i { width:14px; height:14px; stroke-width:2.6; }
+  .slot.taken { background:#e3f2e8; color:var(--ok); font-weight:600; }
+  .slot.due { background:#fdf0dc; color:var(--warn); font-weight:700; }
+  .slot.missed { background:#fbe4e2; color:var(--bad); text-decoration:line-through; }
+  .bars { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; align-items:end; height:150px; }
+  .bars > div { height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px; }
+  .bar { width:70%; max-width:34px; border-radius:6px 6px 2px 2px; background:#dde4ec; }
+  .bars small { font-size:12px; }
+  .bar.ok { background:var(--ok); } .bar.warn { background:var(--warn); } .bar.bad { background:var(--bad); }
+  /* ponytail: masked with CSS, not type=password, so password-manager extensions can't flip the field back to hidden */
+  .pw { position:relative; display:block; margin-bottom:12px; }
+  .dbg { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
+  .dbg input { width:96px; margin:0; text-align:center; }
+  .dbg button { flex:1; }
+  button.danger { width:100%; background:none; color:var(--bad); border:1.5px solid var(--bad); }
+  button.danger .spin { border-color:#b4231833; border-top-color:var(--bad); }
+  button.open { display:flex; justify-content:center; align-items:center; gap:10px; }
+  button.open:disabled { opacity:.85; cursor:progress; }
+  .spin { width:20px; height:20px; border:3px solid #ffffff55; border-top-color:#fff; border-radius:50%; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration:2.4s; } }
+  .pw input.masked { -webkit-text-security:disc; text-security:disc; }
+  .pw input { padding-right:56px; }
+  .pw button { position:absolute; right:4px; top:50%; transform:translateY(-50%); margin-top:2px; width:48px; height:48px; border:0; background:none; color:var(--mute); display:grid; place-items:center; cursor:pointer; }
+  .pw button:active { transform:translateY(-50%) scale(.95); }
+  .chips button { font:inherit; font-size:14px; border:1px solid var(--line); background:#fff; border-radius:99px; padding:6px 12px; cursor:pointer; }
+  svg.chart { width:100%; height:auto; aspect-ratio:600/180; }
+  .empty { color:var(--mute); font-style:italic; margin:4px 0; }
+  #status { position:fixed; bottom:calc(150px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:9; background:var(--ink); color:#fff; padding:10px 18px; border-radius:99px; display:none; }
+  @media print {
+    nav, button, .fab, #status { display:none !important; }
+    section[hidden] { display:block !important; }
+    .card { break-inside:avoid; border-color:#999; }
+    body { background:#fff; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<header><div><img src="logo.svg" alt="" width="34" height="30" style="align-self:center"><p id="sub">Nanay's health log</p></div></header>
+<main id="main"><p class="mute">Loading…</p></main>
+<button class="fab" aria-label="Add entry" onclick="quickAdd()"></button>
+<nav id="tabs"></nav>
+<dialog id="dlg"><form id="form" method="dialog"></form></dialog>
+<div id="status"></div>
+<dialog id="viewer" onclick="this.close()"><img alt="Photo"></dialog>
+
+<script>
+const BASE = 'https://victoria-api.raiabcede.workers.dev', API = BASE + '/entries';
+
+// flat line icons, drawn in the current text colour
+const ICONS = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  heart: '<path d="M12 20s-7.5-4.6-9.3-9.4A4.8 4.8 0 0 1 12 7.3a4.8 4.8 0 0 1 9.3 3.3C19.5 15.4 12 20 12 20z"/><path d="M7 12h3l1.5-2.5 2 4 1.5-1.5h2"/>',
+  pill: '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/>',
+  hospital: '<path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16M2 21h20M12 8v6M9 11h6M10 21v-3h4v3"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  thermo: '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0zM12 9v8"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  note: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  id: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.5-1.4 1.6-2 3-2s2.5.6 3 2M14 10h5M14 14h4"/>',
+  printer: '<path d="M6 9V3h12v6M6 17H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  camera: '<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/>',
+  alert: '<path d="M12 3l10 18H2zM12 10v4M12 17.5v.01"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+};
+const I = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+// Each log type: fields are [key, label, input] where input is text|number|date|textarea|select:A,B,C
+const TYPES = {
+  bp: { label: 'Blood pressure', fields: [
+      ['sys', 'Systolic (top)', 'number'], ['dia', 'Diastolic (bottom)', 'number'], ['pulse', 'Pulse (bpm)', 'number'],
+      ['arm', 'Arm', 'select:,Left,Right'], ['pos', 'Position', 'select:,Sitting,Lying,Standing'], ['notes', 'Notes', 'textarea']],
+    show: d => `<b>${e(d.sys)}/${e(d.dia)}</b> mmHg ${d.pulse ? '· pulse ' + e(d.pulse) : ''} ${bpPill(d)}` },
+  dose: { label: 'Medication given', fields: [
+      ['med', 'Medication', 'text'], ['dose', 'Dose', 'text'], ['status', 'Status', 'select:Taken,Skipped,Refused,Vomited'],
+      ['by', 'Given by', 'text'], ['notes', 'Notes', 'textarea']],
+    show: d => `<b>${e(d.med)}</b> ${e(d.dose)} · ${e(d.status)} ${d.by ? '· by ' + e(d.by) : ''}` },
+  med: { label: 'Medication (current list)', noTime: true, photos: true, fields: [
+      ['name', 'Medication name', 'text'], ['dose', 'Dose (e.g. 50 mg, 1 tablet)', 'text'],
+      ['times', 'Times (comma separated, e.g. 08:00, 20:00)', 'text'], ['freq', 'Instructions (e.g. after meals)', 'text'],
+      ['purpose', 'What it is for', 'text'], ['doctor', 'Prescribed by', 'text'],
+      ['start', 'Start date', 'date'], ['end', 'End date', 'date'], ['refill', 'Next refill date', 'date'],
+      ['active', 'Currently taking?', 'select:Yes,No'], ['notes', 'Notes / side effects', 'textarea']],
+    show: d => `<b>${e(d.name)}</b> ${e(d.dose)} ${d.times ? '· ' + e(d.times) : ''} ${d.active === 'No' ? '<span class="pill">stopped</span>' : ''}
+      <div class="mute">${e(d.purpose)} ${d.freq ? '· ' + e(d.freq) : ''} ${d.refill ? '· refill ' + e(d.refill) : ''}</div>` },
+  visit: { label: 'Hospital / doctor visit', photos: true, fields: [
+      ['hospital', 'Hospital / clinic', 'text'],
+      ['dept', 'Where', 'select:ER,OPD / Clinic,Admitted / Ward,ICU,Laboratory,X-ray / Imaging,Telemedicine,Home visit,Other'],
+      ['room', 'Room / bed no.', 'text'], ['specialty', 'Specialty (e.g. Cardiology)', 'text'], ['doctor', 'Doctor', 'text'],
+      ['reason', 'Reason for visit / complaints', 'textarea'], ['diagnosis', 'Diagnosis / findings', 'textarea'],
+      ['prescription', 'Prescription given', 'textarea'], ['tests', 'Tests ordered / results', 'textarea'],
+      ['followup', 'Follow-up date', 'date'], ['cost', 'Cost / bill', 'text'], ['notes', 'Notes', 'textarea']],
+    show: d => `<b>${e(d.hospital)}</b> · ${e(d.dept)}${d.room ? ' (' + e(d.room) + ')' : ''}
+      <div class="mute">${[d.specialty, d.doctor && 'Dr. ' + d.doctor, d.diagnosis].filter(Boolean).map(e).join(' · ')}</div>` },
+  rx: { label: 'Prescription photo', photos: true, fields: [
+      ['doctor', 'Doctor', 'text'], ['hospital', 'Hospital / clinic', 'text'], ['notes', 'What it is for / notes', 'textarea']],
+    show: d => `<b>Prescription</b>${d.doctor ? ' · Dr. ' + e(d.doctor) : ''}<div class="mute">${e(d.hospital)} ${d.notes ? '· ' + e(d.notes) : ''}</div>` },
+  vitals: { label: 'Other vitals', fields: [
+      ['sugar', 'Blood sugar (mg/dL)', 'number'], ['sugarWhen', 'Sugar taken', 'select:,Fasting,Before meal,2h after meal,Random'],
+      ['temp', 'Temperature (°C)', 'number'], ['spo2', 'Oxygen SpO₂ (%)', 'number'], ['weight', 'Weight (kg)', 'number'],
+      ['notes', 'Notes', 'textarea']],
+    show: d => [d.sugar && `Sugar <b>${e(d.sugar)}</b> ${e(d.sugarWhen || '')}`, d.temp && `Temp <b>${e(d.temp)}°C</b>`,
+      d.spo2 && `SpO₂ <b>${e(d.spo2)}%</b>`, d.weight && `<b>${e(d.weight)}</b> kg`].filter(Boolean).join(' · ') || e(d.notes) },
+  appt: { label: 'Appointment', fields: [
+      ['hospital', 'Hospital / clinic', 'text'], ['specialty', 'Specialty', 'text'], ['doctor', 'Doctor', 'text'],
+      ['purpose', 'Purpose', 'text'], ['prepare', 'To prepare / bring (fasting, results, meds list)', 'textarea'],
+      ['status', 'Status', 'select:Upcoming,Done,Cancelled']],
+    show: d => `<b>${e(d.purpose || d.specialty)}</b> · ${e(d.hospital)} ${d.doctor ? '· Dr. ' + e(d.doctor) : ''} <span class="pill ${d.status === 'Upcoming' ? 'warn' : ''}">${e(d.status)}</span>` },
+  note: { label: 'Symptom / daily note', fields: [
+      ['cat', 'Category', 'select:Symptom,Pain,Mood,Meal / appetite,Sleep,Bowel / urine,Fall / injury,Other'],
+      ['severity', 'Severity', 'select:,Mild,Moderate,Severe'], ['text', 'What happened', 'textarea']],
+    show: d => `<b>${e(d.cat)}</b> ${d.severity ? `<span class="pill ${d.severity === 'Severe' ? 'bad' : d.severity === 'Moderate' ? 'warn' : ''}">${e(d.severity)}</span>` : ''}<div>${e(d.text)}</div>` },
+  contact: { label: 'Contact', noTime: true, fields: [
+      ['name', 'Name', 'text'], ['role', 'Role (doctor, caregiver, pharmacy...)', 'text'], ['phone', 'Phone', 'text'],
+      ['hospital', 'Hospital / clinic', 'text'], ['notes', 'Notes (clinic hours, etc.)', 'textarea']],
+    show: d => `<b>${e(d.name)}</b> · ${e(d.role)} ${d.phone ? `· <a href="tel:${e(d.phone)}" onclick="event.stopPropagation()">${e(d.phone)}</a>` : ''}<div class="mute">${e(d.hospital)}</div>` },
+  profile: { label: 'Medical profile', noTime: true, fields: [
+      ['dob', 'Birthday', 'date'], ['blood', 'Blood type', 'select:,A+,A-,B+,B-,AB+,AB-,O+,O-'],
+      ['allergies', 'Allergies (drugs, food)', 'textarea'], ['conditions', 'Conditions (hypertension, diabetes...)', 'textarea'],
+      ['insurance', 'PhilHealth / HMO / senior ID no.', 'text'], ['emergency', 'Emergency contact', 'text'],
+      ['notes', 'Other important notes', 'textarea']] },
+};
+
+// bottom bar tabs, and pages reached from "More"
+const TABS = [['overview', 'home', 'Home'], ['bp', 'heart', 'BP'], ['meds', 'pill', 'Meds'], ['visit', 'hospital', 'Visits'], ['more', 'menu', 'More']];
+const MORE = [['vitals', 'thermo', 'Sugar, temp, oxygen, weight'], ['appt', 'calendar', 'Appointments'], ['note', 'note', 'Symptoms & notes'],
+  ['contact', 'phone', 'Doctors & contacts'], ['profile', 'id', 'Medical profile & allergies']];
+const QUICK = [['rx', 'camera'], ['bp', 'heart'], ['dose', 'pill'], ['vitals', 'thermo'], ['note', 'note'], ['visit', 'hospital'], ['appt', 'calendar'], ['med', 'plus']];
+
+let entries = [], tab = location.hash.slice(1) || 'overview';
+const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const $ = s => document.querySelector(s);
+const nowLocal = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+const today = () => nowLocal().slice(0, 10);
+const fmt = at => {
+  const d = new Date(at), o = { month: 'short', day: 'numeric' };
+  if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+  if (at.length > 10) Object.assign(o, { hour: 'numeric', minute: '2-digit' });
+  return at.startsWith(today()) && at.length > 10 ? 'Today ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : d.toLocaleString(undefined, o);
+};
+const of = type => entries.filter(x => x.type === type);
+const flash = msg => { const s = $('#status'); s.textContent = msg; s.style.display = 'block'; clearTimeout(flash.t); flash.t = setTimeout(() => s.style.display = 'none', 2500); };
+
+// AHA categories; ponytail: thresholds are general adult guidance, ask her doctor for her own targets
+function bpLevel(d) {
+  const s = +d.sys, di = +d.dia;
+  if (!s || !di) return null;
+  if (s > 180 || di > 120) return ['Crisis: get help', 'bad'];
+  if (s < 90 || di < 60) return ['Low', 'warn'];
+  if (s >= 140 || di >= 90) return ['High (stage 2)', 'bad'];
+  if (s >= 130 || di >= 80) return ['High (stage 1)', 'warn'];
+  if (s >= 120) return ['Elevated', 'warn'];
+  return ['Normal', 'ok'];
+}
+const bpPill = d => { const l = bpLevel(d); return l ? `<span class="pill ${l[1]}">${l[0]}</span>` : ''; };
+
+async function api(method, path = '', body) {
+  const r = await fetch(API + path, { method, headers: { Authorization: 'Bearer ' + localStorage.getItem('victoriaKey'), 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+  if (r.status === 401) { localStorage.removeItem('victoriaKey'); askKey('That key did not work. Try again.'); throw new Error('key'); }
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || r.status);
+  return j;
+}
+
+function askKey(msg = '') {
+  $('.fab').hidden = $('#tabs').hidden = true;
+  $('#main').innerHTML = `<form class="card" onsubmit="event.preventDefault(); const b=this.querySelector('.open'); if (b.disabled) return; b.disabled=true; b.innerHTML='<span class=spin></span>Opening…'; localStorage.setItem('victoriaKey', this.k.value.trim().toLowerCase()); load()">
+    <h2>Family access key</h2><p class="mute">Enter it once on this phone. Ask Rai if you don't have it.</p>
+    ${msg ? `<p class="alert" style="padding:8px;border-radius:8px">${e(msg)}</p>` : ''}
+    <label for="k">Key</label><span class="pw"><input id="k" name="k" type="text" class="masked" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required autofocus>
+      <button type="button" aria-label="Show key" aria-pressed="false" onclick="const show=this.previousElementSibling.classList.toggle('masked') === false; this.innerHTML=I(show?'eyeOff':'eye'); this.setAttribute('aria-pressed', show); this.setAttribute('aria-label', show?'Hide key':'Show key')">${I('eye')}</button></span>
+    <button class="btn open" style="width:100%">Open health log</button></form>`;
+}
+
+async function load() {
+  if (!localStorage.getItem('victoriaKey')) return askKey();
+  try { entries = (await api('GET')).entries; $('.fab').hidden = $('#tabs').hidden = false; render(); }
+  catch (err) { if (err.message !== 'key') $('#main').innerHTML = `<div class="card alert">Could not load (${e(err.message)}). Check your internet. <button class="btn small" onclick="load()">Retry</button></div>`; }
+}
+
+function list(type, items = of(type), limit) {
+  const t = TYPES[type], shown = limit ? items.slice(0, limit) : items;
+  return shown.length
+    ? `<ul class="list">${shown.map(x => `<li class="tap" onclick="edit(${x.id})"><div class="row"><div>${t.show(x.data)}</div>${t.noTime ? '' : `<span class="mute">${fmt(x.at)}</span>`}</div>
+        ${x.data.photos?.length ? `<div class="thumbs sm">${x.data.photos.slice(0, 5).map(k => `<img data-photo="${e(k)}" alt="Photo" onclick="event.stopPropagation(); view('${e(k)}')">`).join('')}</div>` : ''}</li>`).join('')}</ul>`
+    : `<p class="empty">Nothing logged yet.</p>`;
+}
+const card = (title, type, body) => `<div class="card"><h2>${title}${type ? `<button class="btn small ghost" onclick="edit(0,'${type}')">+ Add</button>` : ''}</h2>${body}</div>`;
+
+function chart(items) {
+  const pts = items.filter(x => +x.data.sys && +x.data.dia).slice(0, 30).reverse();
+  if (pts.length < 2) return '<p class="empty">Chart appears after 2 readings.</p>';
+  const W = 600, H = 180, lo = Math.min(55, ...pts.map(p => +p.data.dia - 10)), hi = Math.max(150, ...pts.map(p => +p.data.sys + 10)), x = i => 30 + i * (W - 40) / (pts.length - 1), y = v => H - 10 - (v - lo) * (H - 20) / (hi - lo);
+  const line = (k, c) => `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${pts.map((p, i) => x(i) + ',' + y(+p.data[k])).join(' ')}"/>` +
+    pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(+p.data[k])}" r="3.5" fill="${c}"><title>${e(fmt(p.at))}: ${e(p.data.sys)}/${e(p.data.dia)}</title></circle>`).join('');
+  const guide = (v, c) => `<line x1="30" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="4 4"/><text x="0" y="${y(v) + 4}" font-size="12" fill="#6b665e">${v}</text>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Blood pressure trend">${guide(140, '#b42318')}${guide(90, '#b7791f')}${guide(120, '#ccc')}${guide(60, '#ccc')}${line('sys', '#13436B')}${line('dia', '#E39A2D')}</svg>
+    <p class="mute">Last ${pts.length} readings · <span style="color:#13436B">■ systolic</span> <span style="color:#E39A2D">■ diastolic</span></p>`;
+}
+
+function avg(items, days) {
+  const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+  const r = items.filter(x => x.at >= since && +x.data.sys && +x.data.dia);
+  if (!r.length) return '';
+  const m = k => Math.round(r.reduce((a, x) => a + +x.data[k], 0) / r.length);
+  return `${m('sys')}/${m('dia')} <span class="mute">avg of ${r.length} (${days} days)</span> ${bpPill({ sys: m('sys'), dia: m('dia') })}`;
+}
+
+// ---- medication times: taken / due / missed ----
+const GRACE = 60; // ponytail: minutes either side of a dose time that count as "on time"; tune here
+const mins = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const fmtT = t => new Date(2000, 0, 1, 0, mins(t)).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+const medTimes = m => (m.data.times || '').split(',').map(s => s.trim()).filter(t => mins(t) !== null).sort((a, b) => mins(a) - mins(b));
+
+function medSlots(day = today(), nowM = (d => d.getHours() * 60 + d.getMinutes())(new Date())) {
+  const doses = of('dose').filter(d => d.at.startsWith(day) && (d.data.status || 'Taken') === 'Taken');
+  return of('med').filter(m => m.data.active !== 'No').map(m => {
+    const times = medTimes(m), mine = doses.filter(d => d.data.med === m.data.name);
+    // doses marked from a time slot count for that slot; other doses fill the earliest open slots
+    const covered = new Set(mine.map(d => d.data.slot).filter(t => times.includes(t)));
+    let loose = mine.filter(d => !times.includes(d.data.slot)).length;
+    for (const t of times) if (!covered.has(t) && loose > 0) { covered.add(t); loose--; }
+    const slots = times.map(t => ({ t, state: covered.has(t) ? 'taken' : nowM > mins(t) + GRACE ? 'missed' : nowM >= mins(t) - GRACE ? 'due' : 'later' }));
+    // only the most recent slot that has started matters: a newer due/taken slot replaces an older missed warning
+    const cur = [...slots].reverse().find(x => x.state !== 'later') || null;
+    return { m, slots, cur, next: slots.find(x => x.state === 'later'), takenOnce: !times.length && mine.length > 0 };
+  });
+}
+const missedNow = rows => rows.filter(r => r.cur?.state === 'missed');
+
+function schedule() {
+  const rows = medSlots();
+  if (!rows.length) return '<p class="empty">Add her medications (with times) in the Meds tab to track doses.</p>';
+  return `<ul class="list">${rows.map(({ m, slots, cur, next, takenOnce }) => {
+    const st = cur?.state, okBtn = t => `<button class="btn small okbtn" onclick="give(this, ${m.id}, '${t}')">${I('check')}Taken</button>`;
+    const action = st === 'due' || st === 'missed' ? okBtn(cur.t)
+      : !slots.length ? (takenOnce ? `<span class="pill ok">Taken</span>` : okBtn(''))
+      : st === 'taken' && !next ? `<span class="pill ok">All taken</span>`
+      : next ? `<span class="mute">Next ${fmtT(next.t)}</span>` : '';
+    const msg = st === 'missed' ? `<div class="miss">${I('alert')}Missed ${fmtT(cur.t)} dose</div>`
+      : st === 'due' ? `<div class="due">Due now · ${fmtT(cur.t)}</div>` : '';
+    return `<li class="${st === 'missed' ? 'missed' : ''}" style="cursor:default"><div class="row"><div><b>${e(m.data.name)}</b> ${e(m.data.dose)}${msg}
+      <div class="slots">${slots.map(x => `<span class="slot ${x.state}">${x.state === 'taken' ? I('check') : ''}${fmtT(x.t)}</span>`).join('') || `<span class="mute">${e(m.data.freq || 'No set time')}</span>`}</div></div>${action}</div></li>`;
+  }).join('')}</ul>`;
+}
+
+// ---- dashboard pieces ----
+const tile = (label, value, sub, to, cls = '') => `<button class="tile ${cls}" onclick="go('${to}')"><span class="mute">${label}</span><b>${value}</b><span class="sub">${sub}</span></button>`;
+function spark(vals, color) {
+  if (vals.length < 2) return '';
+  const lo = Math.min(...vals), hi = Math.max(...vals), r = hi - lo || 1;
+  return `<svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" points="${vals.map((v, i) => i * 100 / (vals.length - 1) + ',' + (26 - (v - lo) * 24 / r)).join(' ')}"/></svg>`;
+}
+function adherence() {
+  // last 7 days: doses taken vs doses scheduled (uses the current med list for past days)
+  const days = [...Array(7)].map((_, i) => new Date(Date.now() - (6 - i) * 864e5 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10));
+  const first = of('dose').map(x => x.at.slice(0, 10)).sort()[0] || today(); // days before tracking started don't count
+  const bars = days.map(d => {
+    if (d < first) return { d, due: 0, got: 0, pct: null };
+    const rows = medSlots(d, d === today() ? undefined : 24 * 60);
+    const due = rows.reduce((a, r) => a + (r.slots.length ? r.slots.filter(x => x.state !== 'later').length : 0), 0);
+    const got = rows.reduce((a, r) => a + r.slots.filter(x => x.state === 'taken').length, 0);
+    return { d, due, got, pct: due ? got / due : null };
+  });
+  if (!bars.some(b => b.due)) return '<p class="empty">Add medication times to see this chart.</p>';
+  return `<div class="bars">${bars.map(b => `<div title="${b.got}/${b.due}"><span class="bar ${b.pct === null ? '' : b.pct >= 1 ? 'ok' : b.pct >= .5 ? 'warn' : 'bad'}" style="height:${b.pct === null ? 4 : Math.max(6, b.pct * 100)}%"></span>
+    <small>${b.due ? b.got + '/' + b.due : '–'}</small><small class="mute">${new Date(b.d + 'T12:00').toLocaleDateString(undefined, { weekday: 'short' })}</small></div>`).join('')}</div>`;
+}
+function dashboard(bps, upcoming, refills, allergy) {
+  const rows = medSlots(), missed = missedNow(rows), last = bps[0]?.data;
+  const slotsAll = rows.flatMap(r => r.slots), taken = slotsAll.filter(x => x.state === 'taken').length;
+  const vit = k => of('vitals').filter(v => v.data[k]), sugar = vit('sugar'), spo2 = vit('spo2'), temp = vit('temp');
+  const pulse = bps.filter(b => b.data.pulse);
+  const appt = upcoming.find(a => a.at >= nowLocal()) || upcoming[0];
+  const inDays = appt ? Math.round((new Date(appt.at.slice(0, 10)) - new Date(today())) / 864e5) : 0;
+  const lvl = last && bpLevel(last);
+  return `${missed.length ? `<button class="card alert banner" onclick="document.getElementById('todaymeds').scrollIntoView({behavior:'smooth', block:'start'})">${I('alert')}<span>${missed.length} medication${missed.length > 1 ? 's' : ''} missed</span><span class="mute">See</span></button>` : ''}
+    ${allergy}
+    <div class="tiles">
+      ${tile('Blood pressure', last ? `${e(last.sys)}/${e(last.dia)}` : '–', last ? `<span class="pill ${lvl ? lvl[1] : ''}">${lvl ? lvl[0] : ''}</span>` : 'No readings', 'bp', 'wide')}
+      ${tile('Meds today', slotsAll.length ? `${taken}/${slotsAll.length}` : '–', missed.length ? `<span class="pill bad">${missed.length} missed</span>` : slotsAll.length ? `<span class="pill ok">On track</span>` : 'Set med times', 'meds')}
+      ${tile('Pulse', pulse[0] ? e(pulse[0].data.pulse) : '–', pulse[0] ? 'bpm ' + spark(pulse.slice(0, 14).reverse().map(b => +b.data.pulse), '#13436B') : 'From BP log', 'bp')}
+      ${tile('Blood sugar', sugar[0] ? e(sugar[0].data.sugar) : '–', sugar[0] ? 'mg/dL ' + spark(sugar.slice(0, 14).reverse().map(v => +v.data.sugar), '#E39A2D') : 'Not logged', 'vitals')}
+      ${tile('Oxygen', spo2[0] ? e(spo2[0].data.spo2) + '%' : '–', spo2[0] ? (+spo2[0].data.spo2 < 92 ? '<span class="pill bad">Low</span>' : fmt(spo2[0].at)) : 'Not logged', 'vitals')}
+      ${tile('Temperature', temp[0] ? e(temp[0].data.temp) + '°' : '–', temp[0] ? (+temp[0].data.temp >= 37.8 ? '<span class="pill bad">Fever</span>' : fmt(temp[0].at)) : 'Not logged', 'vitals')}
+      ${tile('Next appt', appt ? (inDays <= 0 ? 'Today' : inDays === 1 ? 'Tomorrow' : inDays + ' days') : '–', appt ? e(appt.data.purpose || appt.data.specialty || appt.data.hospital || '') + ' · ' + fmt(appt.at) : 'None scheduled', 'appt')}
+    </div>
+    <div id="todaymeds">${card("Today's medications", 'dose', schedule())}</div>
+    ${refills.length ? `<div class="card alert">Refill soon: ${refills.map(m => e(m.data.name) + ' (' + e(m.data.refill) + ')').join(', ')}</div>` : ''}
+    ${card('Blood pressure trend', '', `<p>${avg(bps, 7)}</p>${chart(bps)}`)}
+    ${card('Doses taken, last 7 days', '', adherence())}
+    ${card('Recent notes', 'note', list('note', of('note'), 3))}`;
+}
+
+function render() {
+  const inMore = MORE.some(([id]) => id === tab);
+  const missedN = missedNow(medSlots()).length;
+  $('#tabs').innerHTML = TABS.map(([id, icon, label]) => `<button role="tab" aria-selected="${id === tab || (inMore && id === 'more')}" onclick="go('${id}')">${I(icon)}${label}${id === 'meds' && missedN ? `<em class="badge">${missedN}</em>` : ''}</button>`).join('');
+  const back = `<button class="btn small ghost" style="margin-bottom:10px" onclick="go('more')">‹ More</button>`;
+  const prof = of('profile')[0]?.data || {};
+  const bps = of('bp'), last = bps[0];
+  const upcoming = of('appt').filter(a => a.data.status === 'Upcoming').sort((a, b) => a.at.localeCompare(b.at));
+  const refills = of('med').filter(m => m.data.active !== 'No' && m.data.refill && m.data.refill <= new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10));
+  const allergy = prof.allergies ? `<div class="card alert">${I('alert')} Allergies: ${e(prof.allergies)}</div>` : '';
+  const S = {
+    overview: dashboard(bps, upcoming, refills, allergy),
+    bp: card('Blood pressure log', 'bp', `<p>${avg(bps, 7)}</p><p>${avg(bps, 30)}</p>${chart(bps)}${list('bp')}`),
+    meds: allergy + card('Current medications', 'med', list('med', of('med').sort((a, b) => (a.data.active === 'No') - (b.data.active === 'No'))))
+      + card("Today's schedule", '', schedule()) + card('Prescription photos', 'rx', list('rx')) + card('Doses given', 'dose', list('dose')),
+    visit: card('Hospital & doctor visits', 'visit', list('visit')),
+    more: `<div class="card menu">${MORE.map(([id, icon, label]) => `<button onclick="go('${id}')">${I(icon)}${label}</button>`).join('')}</div>
+      <div class="card menu"><button onclick="print()">${I('printer')}Print summary for the doctor</button>
+        <button onclick="exportCsv()">${I('download')}Download all records (CSV)</button>
+        <button onclick="if(confirm('Remove the access key from this phone?')){localStorage.removeItem('victoriaKey');load()}">${I('lock')}Log out on this phone</button></div>
+      <div class="card"><h2>Debug</h2><p class="mute">For testing. Random entries are added to the live log.</p>
+        <div class="dbg"><input id="dbgN" type="number" inputmode="numeric" min="1" max="500" value="30" aria-label="How many entries">
+          <button class="btn open" onclick="addRandom(this)">Add random data</button></div>
+        <button class="btn open danger" onclick="clearAll(this)">Clear all data</button></div>`,
+    vitals: back + card('Sugar, temperature, oxygen, weight', 'vitals', list('vitals')),
+    appt: back + card('Appointments', 'appt', list('appt', of('appt').sort((a, b) => (a.data.status !== 'Upcoming') - (b.data.status !== 'Upcoming') || a.at.localeCompare(b.at)))),
+    note: back + card('Symptoms & daily notes', 'note', list('note')),
+    contact: back + card('Doctors & contacts', 'contact', list('contact')),
+    profile: back + card('Medical profile', of('profile')[0] ? '' : 'profile', of('profile')[0]
+      ? `<button class="btn small" onclick="edit(${of('profile')[0].id})">Edit</button><dl>${TYPES.profile.fields.filter(([k]) => prof[k]).map(([k, l]) => `<dt class="mute">${l}</dt><dd style="margin:0 0 10px;white-space:pre-wrap">${e(prof[k])}</dd>`).join('')}</dl>`
+      : '<p class="empty">Add allergies, conditions, blood type: useful in the ER.</p>'),
+  };
+  $('#main').innerHTML = Object.entries(S).map(([id, html]) => `<section ${id === tab ? '' : 'hidden'}>${html}</section>`).join('');
+  hydrate();
+}
+
+// ---- photos: stored in R2, fetched with the key, shown as blob URLs ----
+const urls = {};
+let formPhotos = [], uploading = 0;
+async function photoUrl(k) {
+  return urls[k] ||= fetch(BASE + '/photos/' + k, { headers: { Authorization: 'Bearer ' + localStorage.getItem('victoriaKey') } })
+    .then(r => r.ok ? r.blob() : Promise.reject()).then(b => URL.createObjectURL(b)).catch(() => (delete urls[k], ''));
+}
+function hydrate(root = document) {
+  // ponytail: only loads thumbs on the visible page; hidden sections load when you open them
+  root.querySelectorAll('section:not([hidden]) img[data-photo]:not([src]), dialog img[data-photo]:not([src])')
+    .forEach(async img => { img.src = await photoUrl(img.dataset.photo) || 'data:,'; });
+}
+async function view(k) { viewer.querySelector('img').src = await photoUrl(k); viewer.showModal(); }
+
+// shrink on the phone so uploads are quick on mobile data (max 1600px JPEG)
+async function shrink(file) {
+  const img = new Image(); img.src = URL.createObjectURL(file); await img.decode();
+  const s = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.naturalWidth * s), height: Math.round(img.naturalHeight * s) });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(img.src);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
+}
+async function addPhotos(input) {
+  for (const file of input.files) {
+    uploading++; renderThumbs();
+    try {
+      const blob = await shrink(file);
+      const r = await fetch(BASE + '/photos', { method: 'POST', body: blob, headers: { Authorization: 'Bearer ' + localStorage.getItem('victoriaKey'), 'Content-Type': 'image/jpeg' } });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || r.status);
+      urls[j.key] = Promise.resolve(URL.createObjectURL(blob));
+      formPhotos.push(j.key);
+    } catch (err) { alert('Photo not uploaded: ' + (err.message || 'could not read image')); }
+    uploading--; renderThumbs();
+  }
+  input.value = '';
+}
+function renderThumbs() {
+  const el = document.getElementById('thumbs'); if (!el) return;
+  el.innerHTML = formPhotos.map((k, i) => `<div class="thumb"><img data-photo="${e(k)}" alt="Photo" onclick="view('${e(k)}')"><button type="button" aria-label="Remove photo" onclick="formPhotos.splice(${i},1);renderThumbs()">${I('x')}</button></div>`).join('')
+    + (uploading ? `<p class="mute">Uploading ${uploading} photo${uploading > 1 ? 's' : ''}…</p>` : '');
+  hydrate(dlg);
+}
+const photoBlock = () => `<div class="photos"><label style="margin-bottom:4px">Photos (prescription, results, receipts)</label><div class="thumbs" id="thumbs"></div>
+  <div class="photo-btns"><button type="button" class="btn ghost" onclick="document.getElementById('cam').click()">${I('camera')}Take photo</button>
+  <button type="button" class="btn ghost" onclick="document.getElementById('gal').click()">${I('image')}Gallery</button></div>
+  <input type="file" id="cam" accept="image/*" capture="environment" hidden onchange="addPhotos(this)">
+  <input type="file" id="gal" accept="image/*" multiple hidden onchange="addPhotos(this)"></div>`;
+
+function go(id) { tab = id; history.replaceState(null, '', '#' + id); render(); scrollTo(0, 0); }
+
+function quickAdd() {
+  $('#form').innerHTML = `<h3>What do you want to log?</h3><div class="menu" style="grid-column:1/-1">
+    ${QUICK.map(([type, icon]) => `<button type="button" onclick="edit(0,'${type}')">${I(icon)}${TYPES[type].label}</button>`).join('')}</div>
+    <div class="actions"><button type="button" class="btn ghost save" onclick="dlg.close()">Cancel</button></div>`;
+  dlg.classList.add('sheet');
+  openDlg();
+}
+
+// Android back button closes the open form instead of leaving the page
+function openDlg() { if (!dlg.open) { dlg.showModal(); history.pushState({ dlg: 1 }, ''); } dlg.scrollTop = 0; }
+addEventListener('popstate', () => dlg.open && dlg.close());
+dlg.addEventListener('close', () => history.state?.dlg && history.back());
+
+function edit(id, type) {
+  const last = of(type)[0]?.data || {};
+  const fresh = { med: { active: 'Yes' }, bp: { arm: last.arm, pos: last.pos }, dose: { by: last.by } }[type] || {};
+  const x = entries.find(x => x.id === id) || { type, at: nowLocal(), data: fresh };
+  const t = TYPES[x.type];
+  // datalists: suggest values already typed before for the same field
+  const past = k => [...new Set(entries.map(y => y.data[k]).concat(k === 'med' ? of('med').map(m => m.data.name) : []).filter(v => v && typeof v === 'string' && v.length < 60))];
+  const field = ([k, label, input]) => {
+    const v = e(x.data[k]), half = /^(number|date|select)/.test(input) ? ' class="half"' : '';
+    if (input.startsWith('select:')) return `<label${half}>${label}<select name="${k}">${input.slice(7).split(',').map(o => `<option ${o === x.data[k] ? 'selected' : ''}>${e(o)}</option>`).join('')}</select></label>`;
+    if (input === 'textarea') return `<label>${label}<textarea name="${k}">${v}</textarea></label>`;
+    const dl = input === 'text' ? `<datalist id="dl-${k}">${past(k).map(o => `<option value="${e(o)}">`).join('')}</datalist>` : '';
+    const num = input === 'number' ? `step="any" inputmode="${k === 'temp' || k === 'weight' ? 'decimal' : 'numeric'}"` : '';
+    return `<label${half}>${label}<input name="${k}" type="${input}" ${num} ${dl ? `list="dl-${k}"` : ''} value="${v}">${dl}</label>`;
+  };
+  // dose form: tap a current med to fill name + dose
+  const chips = x.type === 'dose' ? `<div class="chips">${of('med').filter(m => m.data.active !== 'No').map(m =>
+    `<button type="button" onclick="form.med.value=${e(JSON.stringify(m.data.name || ''))};form.dose.value=${e(JSON.stringify(m.data.dose || ''))}">${e(m.data.name)}</button>`).join('')}</div>` : '';
+  $('#form').innerHTML = `<h3>${id ? 'Edit' : 'Add'} ${t.label.toLowerCase()}</h3>
+    ${t.noTime ? '' : `<label>${x.type === 'appt' ? 'Appointment date & time' : 'Date & time'}<input name="_at" type="datetime-local" required value="${e(x.at.slice(0, 16))}"></label>`}
+    ${t.photos && x.type === 'rx' ? photoBlock() : ''}
+    ${t.fields.map(field).join('').replace('</label>', '</label>' + chips)}
+    ${t.photos && x.type !== 'rx' ? photoBlock() : ''}
+    <div class="actions">${id ? `<button type="button" class="btn del" onclick="del(${id})">Delete</button>` : `<button type="button" class="btn ghost" onclick="dlg.close()">Cancel</button>`}
+      <button class="btn save" value="save">Save</button></div>`;
+  $('#form').onsubmit = async ev => {
+    ev.preventDefault();
+    const f = Object.fromEntries(new FormData(ev.target));
+    const at = f._at || x.at || nowLocal(); delete f._at;
+    for (const k in f) if (f[k] === '') delete f[k];
+    if (uploading) return alert('Please wait, photos are still uploading.');
+    if (formPhotos.length) f.photos = formPhotos;
+    try { await api(id ? 'PUT' : 'POST', id ? '/' + id : '', { type: x.type, at, data: f }); dlg.close(); flash('Saved'); load(); }
+    catch (err) { if (err.message !== 'key') alert('Not saved: ' + err.message); }
+  };
+  dlg.classList.remove('sheet');
+  formPhotos = [...(x.data.photos || [])]; uploading = 0; renderThumbs();
+  openDlg();
+  if (!id && x.type === 'rx') return document.getElementById('cam').click(); // straight to the camera
+  if (!id) form.querySelector(x.type === 'dose' ? '[name=med]' : 'input:not([type=datetime-local]), textarea')?.focus({ preventScroll: true });
+}
+
+async function del(id) {
+  if (!confirm('Delete this entry? This cannot be undone.')) return;
+  await api('DELETE', '/' + id); dlg.close(); flash('Deleted'); load();
+}
+
+async function give(btn, medId, slot) {
+  btn.disabled = true; // no double taps
+  const m = entries.find(x => x.id === medId).data;
+  try {
+    await api('POST', '', { type: 'dose', at: nowLocal(), data: { med: m.name, dose: m.dose, status: 'Taken', ...(slot && { slot }) } });
+    flash(`${m.name}${slot ? ' ' + fmtT(slot) : ''} marked taken`); load();
+  } catch (err) { btn.disabled = false; if (err.message !== 'key') alert('Not saved: ' + err.message); }
+}
+
+// ---- debug: random test data / wipe ----
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (lo, hi) => Math.round(lo + Math.random() * (hi - lo));
+const pad = n => String(n).padStart(2, '0');
+const localAt = (daysAgo, hhmm) => {
+  const d = new Date(Date.now() - daysAgo * 864e5 - new Date().getTimezoneOffset() * 6e4);
+  return d.toISOString().slice(0, 10) + 'T' + (hhmm || pad(rnd(6, 21)) + ':' + pad(rnd(0, 59)));
+};
+function randomEntries(n) {
+  const out = [];
+  let meds = of('med').filter(m => m.data.active !== 'No').map(m => m.data);
+  if (!meds.length) { // need a med list so doses have something to point at
+    meds = [{ name: 'Losartan', dose: '50 mg', times: '08:00, 20:00', purpose: 'Blood pressure' },
+            { name: 'Metformin', dose: '500 mg', times: '08:00, 18:00', purpose: 'Blood sugar' },
+            { name: 'Atorvastatin', dose: '20 mg', times: '21:00', purpose: 'Cholesterol' }];
+    meds.forEach(m => out.push({ type: 'med', at: localAt(30, '00:00'), data: { ...m, active: 'Yes', doctor: 'Santos' } }));
+  }
+  const kinds = ['bp', 'bp', 'bp', 'bp', 'dose', 'dose', 'dose', 'vitals', 'vitals', 'note', 'visit', 'appt'];
+  const hosp = ["St. Luke's", 'Makati Med', 'Asian Hospital', 'Medical City'], docs = ['Santos', 'Reyes', 'Cruz', 'Garcia'];
+  while (out.length < n) {
+    const k = pick(kinds), ago = rnd(0, 29);
+    if (k === 'bp') { const sys = rnd(105, 165); out.push({ type: 'bp', at: localAt(ago), data: { sys: '' + sys, dia: '' + rnd(62, Math.min(100, sys - 30)), pulse: '' + rnd(60, 95), arm: pick(['Left', 'Right']), pos: 'Sitting' } }); }
+    if (k === 'dose') { const m = pick(meds), t = pick(medTimes({ data: m }).concat(''));
+      out.push({ type: 'dose', at: localAt(ago, t || undefined), data: { med: m.name, dose: m.dose, status: Math.random() < .9 ? 'Taken' : 'Skipped', by: pick(['Rai', 'Ate', 'Kuya']), ...(t && { slot: t }) } }); }
+    if (k === 'vitals') out.push({ type: 'vitals', at: localAt(ago), data: { sugar: '' + rnd(85, 190), sugarWhen: pick(['Fasting', 'Before meal', '2h after meal']), spo2: '' + rnd(92, 99), temp: (36 + Math.random() * 1.6).toFixed(1) } });
+    if (k === 'note') out.push({ type: 'note', at: localAt(ago), data: { cat: pick(['Symptom', 'Pain', 'Mood', 'Meal / appetite', 'Sleep']), severity: pick(['Mild', 'Mild', 'Moderate', 'Severe']), text: pick(['Dizzy after standing', 'Good appetite today', 'Slept poorly', 'Knee pain in the morning', 'Cheerful, walked a bit']) } });
+    if (k === 'visit') out.push({ type: 'visit', at: localAt(ago), data: { hospital: pick(hosp), dept: pick(['ER', 'OPD / Clinic', 'Laboratory']), specialty: pick(['Cardiology', 'Internal Medicine', 'Endocrinology']), doctor: pick(docs), reason: 'Check-up', diagnosis: pick(['Hypertension, controlled', 'Type 2 diabetes', 'Mild dehydration']), prescription: pick(meds).name + ' ' + pick(meds).dose } });
+    if (k === 'appt') out.push({ type: 'appt', at: localAt(-rnd(1, 30), pad(rnd(8, 15)) + ':00'), data: { hospital: pick(hosp), doctor: pick(docs), purpose: pick(['Follow-up', 'Lab results', 'Eye check']), status: 'Upcoming' } });
+  }
+  return out; // n rows in total, including a starter med list when there was none
+}
+async function busy(btn, label, job) {
+  const html = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span>${label}`;
+  try { await job(); } catch (err) { if (err.message !== 'key') alert('Failed: ' + err.message); }
+  btn.disabled = false; btn.innerHTML = html;
+}
+function addRandom(btn) {
+  const n = Math.min(500, Math.max(1, +$('#dbgN').value || 0));
+  busy(btn, `Adding ${n}…`, async () => { const rows = randomEntries(n); await api('POST', '/bulk', rows); flash(`Added ${rows.length} entries`); await load(); });
+}
+function clearAll(btn) {
+  if (prompt(`This permanently deletes all ${entries.length} entries for everyone. Type DELETE to confirm.`) !== 'DELETE') return;
+  busy(btn, 'Clearing…', async () => { const r = await api('DELETE'); flash(`Deleted ${r.deleted} entries`); await load(); });
+}
+
+function exportCsv() {
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['type', 'date', 'details'], ...entries.map(x => [TYPES[x.type]?.label || x.type, x.at, Object.entries(x.data).map(([k, v]) => k + ': ' + v).join('; ')])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' }));
+  a.download = `victoria-health-${today()}.csv`; a.click();
+}
+
+$('.fab').innerHTML = I('plus');
+// keep due/missed states current while the page stays open
+setInterval(() => { if (entries.length && !dlg.open && !document.hidden) render(); }, 60e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && localStorage.getItem('victoriaKey')) load(); });
+load();
+</script>
+</body>
+</html>
