@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 104" role="img" aria-label="Nanay">
+  <defs>
+    <!-- white = keep, black = cut out: a see-through heartbeat that dips into a V -->
+    <mask id="cut">
+      <polygon points="0,0 120,0 60,104" fill="#fff"/>
+      <polyline points="24,30 36,30 43,20 60,66 77,20 84,30 96,30" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <polygon points="0,0 120,0 60,104" fill="#13436B" mask="url(#cut)"/>
+</svg>
