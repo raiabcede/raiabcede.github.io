@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrome Extensions by Ryan Abcede</title>
+  <meta name="description" content="Chrome extensions built by Ryan Abcede: Browser Locker, Manga Translator, and Video Grabber Pro.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abcede.dev/chrome-extensions/">
+  <meta property="og:title" content="Chrome Extensions by Ryan Abcede">
+  <meta property="og:image" content="https://abcede.dev/assets/images/extensions/browser-locker.webp">
+  <meta name="theme-color" content="#f6f4f0">
+  <link rel="icon" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    .ext-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-top: 40px; }
+    .ext-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+    .ext-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .ext-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .ext-body h2 { font-family: var(--ff-serif); font-size: 22px; color: var(--white); }
+    .ext-body p { line-height: 1.6; }
+    .ext-tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--accent); }
+    .ext-body .btn { align-self: flex-start; margin-top: auto; }
+    .ext-intro { max-width: 640px; margin-top: 16px; line-height: 1.6; }
+  </style>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="/" class="nav-logo"><img src="/assets/images/logo-ink.svg" alt="Ryan Abcede" class="nav-logo-img"></a>
+      <a href="/" class="btn btn-outline">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title">Chrome Extensions</h1>
+        <div class="section-subtitle-line"></div>
+        <p class="ext-intro">Browser extensions I've designed and built for privacy, translation, and media.</p>
+
+        <div class="ext-grid">
+          <article class="ext-card">
+            <img src="/assets/images/extensions/browser-locker.webp" alt="Browser Locker promo" width="720" height="720" loading="lazy">
+            <div class="ext-body">
+              <span class="ext-tag">One-time purchase · Lifetime Pro</span>
+              <h2>Browser Locker</h2>
+              <p>Protects your browser and tab groups with password security. Keep your browsing sessions private and prevent unauthorized access with an added layer of protection. Purchase once and enjoy lifetime access to its Pro features without recurring subscription fees.</p>
+              <a href="https://chromewebstore.google.com/detail/browser-locker/maolicpkidohgkhhbfcdbkfbfpahfhmc" target="_blank" rel="noreferrer" class="btn btn-primary">View on Chrome Web Store <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+          </article>
+
+          <article class="ext-card">
+            <img src="/assets/images/extensions/manga-translator.webp" alt="Manga Translator promo" width="720" height="720" loading="lazy">
+            <div class="ext-body">
+              <span class="ext-tag">Monthly or yearly Pro</span>
+              <h2>Manga Translator</h2>
+              <p>Translates text in manga, comics, and other images from Japanese and multiple other languages into English or your preferred language. Easily understand image-based content without manually copying text into a translator. Subscribe monthly or yearly to continue enjoying its Pro translation features.</p>
+              <!-- ponytail: store search link until the listing URL is known -->
+              <a href="https://chromewebstore.google.com/search/abcede" target="_blank" rel="noreferrer" class="btn btn-primary">View on Chrome Web Store <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+          </article>
+
+          <article class="ext-card">
+            <img src="/assets/images/extensions/video-grabber-pro.webp" alt="Video Grabber Pro promo" width="720" height="720" loading="lazy">
+            <div class="ext-body">
+              <span class="ext-tag">Monthly or yearly Pro</span>
+              <h2>Video Grabber Pro</h2>
+              <p>A browser extension designed to make saving online videos easier. Access its Pro features to download supported videos from compatible websites for convenient offline viewing. Choose a monthly or yearly subscription to maintain access to the Pro features.</p>
+              <a href="https://chromewebstore.google.com/search/abcede" target="_blank" rel="noreferrer" class="btn btn-primary">View on Chrome Web Store <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <p>&copy; <span id="current-year"></span> Ryan Abcede. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
