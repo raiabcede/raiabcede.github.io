@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abcede - Chrome Extensions &amp; Android Apps</title>
+  <title>abcede.dev - Browser Extensions &amp; Software</title>
   <meta name="description" content="Browser Locker, Manga Translator and Video Grabber Pro: Chrome extensions with free features and optional Pro plans, plus Android apps by Lazy Corgi.">
 
   <!-- social preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abcede.dev/">
-  <meta property="og:title" content="Abcede - Chrome Extensions &amp; Android Apps">
+  <meta property="og:title" content="abcede.dev - Browser Extensions &amp; Software">
   <meta property="og:description" content="Browser Locker, Manga Translator and Video Grabber Pro: Chrome extensions with free features and optional Pro plans.">
   <meta property="og:image" content="https://abcede.dev/assets/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
   <meta name="twitter:image" content="https://abcede.dev/assets/images/og-image.jpg">
 
   <!-- favicon -->
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicons/android-icon-192x192.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png">
-  <link rel="manifest" href="/assets/images/favicons/manifest.json">
+  <link rel="icon" href="/assets/images/logo/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/logo/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/images/logo/apple-touch-icon.png">
   <meta name="theme-color" content="#f6f4f0">
 
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -38,6 +38,74 @@
     .price-period { font-size: 14px; opacity: .7; }
     .legal-links { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 0; }
     .legal-links a { text-decoration: underline; }
+    .ea-stats { justify-content: space-between; gap: 16px; }
+    .ea-stats span { white-space: nowrap; }
+
+    .price-table-wrap { overflow-x: auto; margin-top: 32px; }
+    .price-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .price-table th, .price-table td { text-align: left; padding: 16px 12px; border-bottom: 1px solid var(--border); }
+    .price-table thead th { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--white-50); }
+    .price-table tbody th { font-weight: 600; color: var(--white); }
+    .price-table .price { font-size: 18px; color: var(--accent); }
+    .price-table td:last-child { text-align: right; white-space: nowrap; }
+    .price-table td a { font-weight: 600; text-decoration: underline; }
+    @media (min-width: 1024px) { .ea-grid { grid-template-columns: 0.8fr 1.6fr; } }
+
+
+
+    /* Hero is as tall as its content (no full-screen gap on tall monitors); the ticker closes it */
+    .ea-hero { display: flex; flex-direction: column; min-height: 0; }
+    .hero-marquee { margin-top: auto; overflow: hidden; background: var(--white); color: var(--bg-primary); padding: 18px 0; }
+    .hm-track { display: flex; width: max-content; align-items: center; gap: 28px; padding-right: 28px; animation: hm-scroll 40s linear infinite; }
+    .hm-track span { font-family: 'Inter Tight', var(--ff-serif); font-weight: 900; font-size: clamp(20px, 2.4vw, 34px); text-transform: uppercase; letter-spacing: -0.01em; white-space: nowrap; }
+    .hm-track i { font-style: normal; color: var(--accent); font-size: 20px; }
+    .hero-marquee:hover .hm-track { animation-play-state: paused; }
+    @keyframes hm-scroll { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .hm-track { animation: none; } }
+    @media (min-width: 1024px) { .ea-grid { padding-bottom: 40px; } }
+
+
+    .hero-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+    .hs-label { width: 100%; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--white-50); }
+    .hs-badge { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border-radius: 12px; background: var(--white); color: var(--bg-primary); transition: transform .3s var(--ease-ink); }
+    .hs-badge:hover { transform: translateY(-2px); }
+    .hs-badge ion-icon { font-size: 26px; }
+    .hs-badge span { display: flex; flex-direction: column; font-weight: 700; font-size: 15px; line-height: 1.15; }
+    .hs-badge small { font-weight: 400; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+
+    /* Right column: product fan, then stats and what's coming */
+    /* Phones: the wrapper dissolves, so cards sit above the text and the strip below it */
+    .hero-side { display: contents; }
+    .hero-side .hero-products { order: -1; }
+    .hero-strip { border-top: 1px solid var(--border); padding-top: 24px; }
+    .hero-strip .ea-stats { margin-top: 0; }
+    .hero-strip .ea-stats b { font-size: 40px; }
+    .hero-next { margin-top: 20px; font-size: 15px; line-height: 1.6; color: var(--white-50); }
+    .hero-next span { display: inline-block; margin-right: 8px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+    /* Hero: three product cards fanned out where the portrait used to stand */
+    .hero-products { display: flex; justify-content: center; align-items: center; margin: 0; padding: 24px 0; }
+    .hero-products .hp-card {
+      position: relative; flex: 0 0 auto; width: 42%; max-width: 220px; margin: 0 -7%;
+      background: var(--bg-card, #fff); border: 1px solid var(--border); border-radius: 18px; padding: 8px 8px 12px;
+      box-shadow: 0 18px 40px -18px rgba(0,0,0,.35); text-align: center; transition: transform .45s var(--ease-ink);
+    }
+    .hero-products .hp-card img { position: static; width: 100%; max-width: 100%; height: auto; transform: none; border-radius: 12px; display: block; }
+    .hero-products .hp-card span { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--white); }
+    .hero-products .hp-card:nth-child(1) { transform: rotate(-9deg) translateY(14px); }
+    .hero-products .hp-card:nth-child(2) { z-index: 1; transform: translateY(-10px) scale(1.08); }
+    .hero-products .hp-card:nth-child(3) { transform: rotate(9deg) translateY(14px); }
+    .hero-products .hp-card:hover { z-index: 2; transform: translateY(-22px) scale(1.1); }
+    @media (min-width: 1024px) {
+      /* Lift the fan up beside ".dev": its 48cqw fits the space right of that word (which ends near 52cqw) */
+      .hero-side { display: flex; flex-direction: column; gap: 28px; position: relative; z-index: 2; align-self: start; margin-top: -15.5cqw; }
+      .hero-side .hero-products { order: 0; }
+      .hero-products { justify-content: flex-end; padding: 0 0 8px; }
+      .hero-strip { margin-left: auto; max-width: 48cqw; }
+      .hero-products .hp-card { width: 20cqw; max-width: none; margin: 0 -5.5cqw; }
+      .hero-products .hp-card:nth-child(2) { width: 26cqw; }
+      .hero-products .hp-card:last-child { margin-right: 0; }
+    }
   </style>
 </head>
 
@@ -47,10 +115,9 @@
   <!-- NAVBAR -->
   <header class="header" id="header">
     <nav class="nav container">
-      <a href="#hero" class="nav-logo"><img src="/assets/images/logo-ink.svg" alt="Abcede" class="nav-logo-img"></a>
+      <a href="#hero" class="nav-logo"><img src="/assets/images/logo/logo.svg" alt="abcede.dev" class="nav-logo-img"></a>
       <ul class="nav-list">
         <li><a href="#products" class="nav-link active" data-nav-link>Products</a></li>
-        <li><a href="#how-it-works" class="nav-link" data-nav-link>How It Works</a></li>
         <li><a href="#pricing" class="nav-link" data-nav-link>Pricing</a></li>
         <li><a href="#faq" class="nav-link" data-nav-link>FAQ</a></li>
         <li><a href="#support" class="nav-link" data-nav-link>Support</a></li>
@@ -66,62 +133,67 @@
   <main>
 
     <!-- HERO (Elias editorial hero, see assets/js/elias.js) -->
-    <section class="ea-hero" id="hero" aria-label="Abcede">
+    <section class="ea-hero" id="hero" aria-label="abcede.dev">
       <div class="container ea-stage">
-        <h1 class="ea-name">
-          <span class="ea-name-first" data-split>Ryan</span>
-          <span class="ea-name-last" data-split data-reverse>Abcede</span>
+        <h1 class="ea-name" data-label="abcede.dev">
+          <span class="ea-name-first" data-split>Abcede</span>
+          <span class="ea-name-last" data-split data-reverse>.dev</span>
         </h1>
 
         <div class="ea-grid">
           <div class="ea-intro">
-            <p class="ea-roles ea-reveal" style="transition-delay:.8s">Chrome Extensions <span>/</span> Android Apps</p>
+            <p class="ea-roles ea-reveal" style="transition-delay:.8s">Extensions <span>/</span> Apps <span>/</span> SaaS</p>
             <p class="ea-headline">
-              <span class="ea-reveal" style="transition-delay:.9s">Small tools</span>
-              <span class="ea-reveal" style="transition-delay:.99s">that make your browser</span>
-              <span class="ea-reveal" style="transition-delay:1.08s">work for you.</span>
+              <span class="ea-reveal" style="transition-delay:.9s">Lock your tabs.</span>
+              <span class="ea-reveal" style="transition-delay:.99s">Read any manga.</span>
+              <span class="ea-reveal" style="transition-delay:1.08s">Save any video.</span>
             </p>
             <hr class="ea-rule">
-            <p class="ea-desc ea-reveal" style="transition-delay:1.35s">Browser extensions for privacy, translation and media. Free to install, with optional Pro plans that unlock more features.</p>
+            <p class="ea-desc ea-reveal" style="transition-delay:1.35s">Software that does one job each, and does it well. Browser extensions today, with apps and SaaS on the way. Start free, upgrade to Pro when you need more.</p>
             <div class="hero-actions ea-reveal" style="transition-delay:1.45s">
               <a href="#products" class="btn btn-primary">Browse Products <ion-icon name="arrow-forward-outline"></ion-icon></a>
               <a href="#pricing" class="btn btn-outline">See Pricing</a>
             </div>
-            <div class="ea-stats ea-reveal" style="transition-delay:1.55s">
-              <div><b>3</b><span>Extensions</span></div>
-              <div><b>Free</b><span>To install</span></div>
-              <div><b>14-day</b><span>Refunds</span></div>
-            </div>
-            <ul class="ea-socials ea-reveal" style="transition-delay:1.7s" aria-label="Store links">
-              <li><a href="https://chromewebstore.google.com/search/abcede" target="_blank" rel="noreferrer">Chrome Web Store</a></li>
-              <li class="sep" aria-hidden="true">/</li>
-              <li><a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank" rel="noreferrer">Play Store</a></li>
-            </ul>
           </div>
 
-          <figure class="ea-portrait">
-            <img src="/assets/images/my-avatar.png" alt="Ryan Abcede, developer of the extensions" width="1147" height="1371" fetchpriority="high">
-          </figure>
-
-          <section class="ea-pad ea-reveal" style="transition-delay:.7s" aria-label="A note to our users">
-            <p class="sr-only">Dear user, every Pro plan comes with a 14-day refund.</p>
-            <div class="ea-pad-inner" aria-hidden="true" data-letter></div>
-          </section>
+          <div class="hero-side">
+            <figure class="ea-portrait hero-products" aria-label="Our extensions">
+              <a href="#products" class="hp-card"><img src="/assets/images/extensions/manga-translator.webp" alt="Manga Translator" width="400" height="400"><span>Manga Translator</span></a>
+              <a href="#products" class="hp-card"><img src="/assets/images/extensions/browser-locker.webp" alt="Browser Locker" width="400" height="400" fetchpriority="high"><span>Browser Locker</span></a>
+              <a href="#products" class="hp-card"><img src="/assets/images/extensions/video-grabber-pro.webp" alt="Video Grabber Pro" width="400" height="400"><span>Video Grabber Pro</span></a>
+            </figure>
+            <div class="hero-strip ea-reveal" style="transition-delay:1.55s">
+              <div class="ea-stats">
+                <div><b>Free</b><span>To start</span></div>
+                <div><b>14</b><span>Day refunds</span></div>
+                <div><b>24h</b><span>Support reply</span></div>
+              </div>
+              <p class="hero-next"><span>Coming next</span> Android apps and SaaS tools, built the same way: one job, done well.</p>
+              <div class="hero-stores">
+                <span class="hs-label">Available on</span>
+                <a href="https://chromewebstore.google.com/search/abcede" target="_blank" rel="noreferrer" class="hs-badge"><ion-icon name="logo-chrome"></ion-icon><span><small>Get it on the</small>Chrome Web Store</span></a>
+                <a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank" rel="noreferrer" class="hs-badge"><ion-icon name="logo-google-playstore"></ion-icon><span><small>Get it on</small>Google Play</span></a>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
 
+      <!-- Ticker pinned to the bottom of the hero; the track is doubled so the loop is seamless -->
+      <div class="hero-marquee" aria-hidden="true"><div class="hm-track"><span>Lock your tabs with a password</span><i>✦</i><span>Translate manga and comics</span><i>✦</i><span>Save videos for offline viewing</span><i>✦</i><span>Works in Chrome, Edge and Brave</span><i>✦</i><span>Free to start</span><i>✦</i><span>14-day refunds</span><i>✦</i><span>Android apps coming soon</span><i>✦</i><span>SaaS tools coming soon</span><i>✦</i><span>Lock your tabs with a password</span><i>✦</i><span>Translate manga and comics</span><i>✦</i><span>Save videos for offline viewing</span><i>✦</i><span>Works in Chrome, Edge and Brave</span><i>✦</i><span>Free to start</span><i>✦</i><span>14-day refunds</span><i>✦</i><span>Android apps coming soon</span><i>✦</i><span>SaaS tools coming soon</span><i>✦</i></div></div>
+
       <div class="ea-splash" aria-hidden="true">
-        <p>Chrome Extensions <span style="color:var(--accent)">/</span> Android Apps</p>
+        <p>Extensions <span style="color:var(--accent)">/</span> Apps <span style="color:var(--accent)">/</span> SaaS</p>
         <svg viewBox="0 40 1000 360">
           <filter id="ea-outline"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="in"/><feComposite in="SourceGraphic" in2="in" operator="out"/></filter>
           <g class="outline" text-anchor="middle" filter="url(#ea-outline)">
-            <text x="500" y="200" font-size="180" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
-            <text x="500" y="370" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
+            <text x="500" y="200" font-size="180" letter-spacing="0.02em" fill="var(--accent)">ABCEDE</text>
+            <text x="500" y="370" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">.DEV</text>
           </g>
           <g class="fill" text-anchor="middle">
-            <text x="500" y="200" font-size="180" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
-            <text x="500" y="370" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
+            <text x="500" y="200" font-size="180" letter-spacing="0.02em" fill="var(--accent)">ABCEDE</text>
+            <text x="500" y="370" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">.DEV</text>
           </g>
         </svg>
       </div>
@@ -186,75 +258,25 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="section" id="how-it-works">
-      <div class="container">
-        <h2 class="section-title">How It Works</h2>
-        <div class="section-subtitle-line"></div>
-        <div class="process-grid">
-
-          <div class="process-step">
-            <div class="process-number">01</div>
-            <h3 class="process-title">Install</h3>
-            <p class="process-desc">Add the extension from the Chrome Web Store. It's free to install and the basic features are free to use.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="process-number">02</div>
-            <h3 class="process-title">Try It</h3>
-            <p class="process-desc">Use the free features for as long as you like, and see whether it fits how you browse.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="process-number">03</div>
-            <h3 class="process-title">Upgrade</h3>
-            <p class="process-desc">Want more? Buy Pro from inside the extension. Checkout is handled securely by our payment provider.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="process-number">04</div>
-            <h3 class="process-title">Manage</h3>
-            <p class="process-desc">Cancel a subscription at any time from your receipt email. You keep Pro until the end of the period you paid for.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
     <!-- PRICING -->
     <section class="section section-alt" id="pricing">
       <div class="container">
         <h2 class="section-title">Pricing</h2>
         <div class="section-subtitle-line"></div>
-        <div class="results-grid">
-
-          <div class="result-card">
-            <div class="result-number">Free</div>
-            <h3 class="result-label">All Extensions</h3>
-            <p class="result-desc">Install any extension and use its basic features for free, with no time limit.</p>
-          </div>
-
-          <!-- TODO: put the real price in each result-number (e.g. $9.99) -->
-          <div class="result-card">
-            <div class="result-number">Lifetime</div>
-            <h3 class="result-label">Browser Locker Pro</h3>
-            <p class="result-desc">One-time payment. Unlocks all Pro features for life, with no subscription.</p>
-          </div>
-
-          <div class="result-card">
-            <div class="result-number">Monthly <span class="price-period">or yearly</span></div>
-            <h3 class="result-label">Manga Translator Pro</h3>
-            <p class="result-desc">Subscription that unlocks Pro translation features. Cancel any time.</p>
-          </div>
-
-          <div class="result-card">
-            <div class="result-number">Monthly <span class="price-period">or yearly</span></div>
-            <h3 class="result-label">Video Grabber Pro</h3>
-            <p class="result-desc">Subscription that unlocks Pro download features. Cancel any time.</p>
-          </div>
-
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr><th scope="col">Product</th><th scope="col">Free</th><th scope="col">Pro</th><th scope="col"><span class="sr-only">Buy</span></th></tr>
+            </thead>
+            <tbody>
+              <!-- Prices mirror the live Paddle prices shown on pay.abcede.dev/pricing (USD) -->
+              <tr><th scope="row">Browser Locker</th><td>Included</td><td><b class="price">$2.90</b> one-time, lifetime access</td><td><a href="https://pay.abcede.dev/browser-locker">Get Pro</a></td></tr>
+              <tr><th scope="row">Manga Translator</th><td>Included</td><td><b class="price">$1.49</b>/month or <b class="price">$9</b>/year</td><td><a href="https://pay.abcede.dev/manga-translator">Get Pro</a></td></tr>
+              <tr><th scope="row">Video Grabber Pro</th><td>Included</td><td><b class="price">$1.49</b>/month or <b class="price">$9</b>/year</td><td><a href="https://pay.abcede.dev/video-grabber">Get Pro</a></td></tr>
+            </tbody>
+          </table>
         </div>
-        <p class="showcase-note" style="margin-top:24px">Prices are shown in your currency before you pay, and taxes are calculated at checkout. Every purchase is covered by our <a href="/refund-policy/">14-day refund policy</a>.</p>
+        <p class="showcase-note" style="margin-top:24px">Prices are in US dollars. Your local currency and any tax are shown at checkout. Every purchase is covered by our <a href="/refund-policy/">14-day refund policy</a>.</p>
       </div>
     </section>
 
@@ -396,15 +418,6 @@
   </footer>
 
   <script>
-    window.EA_LETTER = {
-      eyebrow: 'A note to our users', greeting: 'Dear user,', sealed: 'Sealed for you', postmark: 'Sent',
-      messages: [
-        'Every extension is free to install and free to try.',
-        'Every Pro purchase comes with a 14-day refund.',
-        'You can cancel a subscription any time, no questions asked.',
-        'I will reply to your support email within 24 hours.'
-      ]
-    };
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
     const scrollTopBtn = document.getElementById('scrollTop');

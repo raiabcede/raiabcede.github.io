@@ -25,7 +25,8 @@
       return `<span class="ea-mask"><span style="--from:${line ? '-125%' : '125%'};transition-delay:${delay}s">${ch}</span></span>`;
     }).join('');
   });
-  hero.querySelector('.ea-name').insertAdjacentHTML('afterbegin', '<span class="sr-only">Ryan Abcede</span>');
+  const nameEl = hero.querySelector('.ea-name');
+  nameEl.insertAdjacentHTML('afterbegin', `<span class="sr-only">${nameEl.dataset.label || 'Ryan Abcede'}</span>`);
 
   // Splash: waits for the display font (max 1.2s), traces, floods, then opens a hole onto the hero
   const splash = hero.querySelector('.ea-splash');
@@ -89,6 +90,7 @@
   }
 
   async function startLetter() {
+    if (!pad) return;
     if (reduce) { const s = sheet(0); s.field.textContent = MESSAGES[0]; s.stamp.classList.add('is-ready'); return; }
     for (let i = 0; ; i = (i + 1) % MESSAGES.length) {
       const { field, stamp } = sheet(i), msg = MESSAGES[i];
