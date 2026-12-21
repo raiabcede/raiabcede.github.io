@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryan Abcede - Web Developer | Build Your Website, App, or Custom System</title>
+  <meta name="description" content="Got a project idea? I build custom websites, web apps, mobile apps, and software systems. From concept to launch, let's bring your vision to life.">
+
+  <!-- social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rai.abcede.dev/">
+  <meta property="og:title" content="Ryan Abcede - Web Developer | Build Your Website, App, or Custom System">
+  <meta property="og:description" content="Got a project idea? I build custom websites, web apps, mobile apps, and software systems. From concept to launch, let's bring your vision to life.">
+  <meta property="og:image" content="https://abcede.dev/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://abcede.dev/assets/images/og-image.jpg">
+
+  <!-- favicon -->
+  <link rel="apple-touch-icon" sizes="57x57" href="/assets/images/favicons/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/assets/images/favicons/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/assets/images/favicons/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/assets/images/favicons/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/assets/images/favicons/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/assets/images/favicons/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/assets/images/favicons/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/assets/images/favicons/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicons/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicons/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png">
+  <link rel="manifest" href="/assets/images/favicons/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/assets/images/favicons/ms-icon-144x144.png">
+  <meta name="theme-color" content="#f6f4f0">
+
+  <link rel="canonical" href="https://rai.abcede.dev/">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=IBM+Plex+Mono&family=Inter:wght@500;700;900&family=Inter+Tight:wght@900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <script>document.body.classList.add('ea-js')</script>
+
+  <!-- NAVBAR -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#hero" class="nav-logo"><img src="/assets/images/logo-ink.svg" alt="Ryan Abcede" class="nav-logo-img"></a>
+      <ul class="nav-list">
+        <li><a href="#services" class="nav-link active" data-nav-link>Services</a></li>
+        <li><a href="#how-it-works" class="nav-link" data-nav-link>How It Works</a></li>
+        <li><a href="#testimonials" class="nav-link" data-nav-link>Results</a></li>
+        <li><a href="#faq" class="nav-link" data-nav-link>FAQ</a></li>
+        <li><a href="#contact" class="nav-link" data-nav-link>Contact</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO (Elias editorial hero, see assets/js/elias.js) -->
+    <section class="ea-hero" id="hero" aria-label="Ryan Abcede">
+      <div class="container ea-stage">
+        <h1 class="ea-name">
+          <span class="ea-name-first" data-split>Ryan</span>
+          <span class="ea-name-last" data-split data-reverse>Abcede</span>
+        </h1>
+
+        <div class="ea-grid">
+          <div class="ea-intro">
+            <p class="ea-roles ea-reveal" style="transition-delay:.8s">Developer <span>/</span> App Builder <span>/</span> Systems</p>
+            <p class="ea-headline">
+              <span class="ea-reveal" style="transition-delay:.9s">Got a project idea?</span>
+              <span class="ea-reveal" style="transition-delay:.99s">Let's build it</span>
+              <span class="ea-reveal" style="transition-delay:1.08s">together.</span>
+            </p>
+            <hr class="ea-rule">
+            <p class="ea-desc ea-reveal" style="transition-delay:1.35s">From concept to launch, I turn ideas into fully functional websites, mobile apps, and custom software for businesses and entrepreneurs.</p>
+            <div class="hero-actions ea-reveal" style="transition-delay:1.45s">
+              <a href="#contact" class="btn btn-primary">Start Your Project <ion-icon name="arrow-forward-outline"></ion-icon></a>
+              <a href="#services" class="btn btn-outline">What I Build</a>
+            </div>
+            <div class="ea-stats ea-reveal" style="transition-delay:1.55s">
+              <div><b id="years-experience">7+</b><span>Years</span></div>
+              <div><b>60+</b><span>Projects</span></div>
+              <div><b>20+</b><span>Clients</span></div>
+            </div>
+            <ul class="ea-socials ea-reveal" style="transition-delay:1.7s" aria-label="Social links">
+              <li><a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank" rel="noreferrer">Play Store</a></li>
+              <li class="sep" aria-hidden="true">/</li>
+              <li><a href="/chrome-extensions/">Chrome</a></li>
+              <li class="sep" aria-hidden="true">/</li>
+              <li><a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            </ul>
+          </div>
+
+          <figure class="ea-portrait">
+            <img src="/assets/images/my-avatar.png" alt="Ryan Abcede in a dark blazer and white shirt" width="1147" height="1371" fetchpriority="high">
+          </figure>
+
+          <section class="ea-pad ea-reveal" style="transition-delay:.7s" aria-label="A note to your project">
+            <p class="sr-only">Dear client, I will reply to your message within 24 hours, every time.</p>
+            <div class="ea-pad-inner" aria-hidden="true" data-letter></div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="ea-splash" aria-hidden="true">
+        <p>Developer <span style="color:var(--accent)">/</span> App Builder <span style="color:var(--accent)">/</span> Systems</p>
+        <svg viewBox="0 40 1000 360">
+          <!-- outline from the silhouette, so overlapping contours inside a letter never show -->
+          <filter id="ea-outline"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="in"/><feComposite in="SourceGraphic" in2="in" operator="out"/></filter>
+          <g class="outline" text-anchor="middle" filter="url(#ea-outline)">
+            <text x="500" y="200" font-size="180" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
+            <text x="500" y="370" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
+          </g>
+          <g class="fill" text-anchor="middle">
+            <text x="500" y="200" font-size="180" letter-spacing="0.02em" fill="var(--accent)">RYAN</text>
+            <text x="500" y="370" font-size="180" letter-spacing="0.02em" fill="var(--bg-primary)">ABCEDE</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <h2 class="section-title">What I Can Build For You</h2>
+        <div class="section-subtitle-line"></div>
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-icon">
+              <img src="/assets/images/icon-design.svg" alt="website icon" width="40">
+            </div>
+            <h3 class="service-name">Custom Websites</h3>
+            <p class="service-desc">Business websites, landing pages, and e-commerce stores that look great and convert visitors into customers.</p>
+            <ul class="service-features">
+              <li>Responsive &amp; mobile-first</li>
+              <li>SEO-optimized</li>
+              <li>Fast loading speed</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <img src="/assets/images/icon-dev.svg" alt="web app icon" width="40">
+            </div>
+            <h3 class="service-name">Web Applications</h3>
+            <p class="service-desc">SaaS platforms, dashboards, management systems, and booking portals tailored to your business needs.</p>
+            <ul class="service-features">
+              <li>Custom admin panels</li>
+              <li>User authentication</li>
+              <li>Database &amp; API integrations</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <img src="/assets/images/icon-app.svg" alt="mobile app icon" width="40">
+            </div>
+            <h3 class="service-name">Mobile Apps</h3>
+            <p class="service-desc">Android applications built with Flutter &mdash; from utility apps to full-featured mobile platforms.</p>
+            <ul class="service-features">
+              <li>Native Android performance</li>
+              <li>Play Store deployment</li>
+              <li>Push notifications &amp; offline support</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <img src="/assets/images/icon-photo.svg" alt="custom system icon" width="40">
+            </div>
+            <h3 class="service-name">Custom Systems</h3>
+            <p class="service-desc">Internal tools, automation workflows, browser extensions, and integrations to streamline your operations.</p>
+            <ul class="service-features">
+              <li>Workflow automation</li>
+              <li>Third-party integrations</li>
+              <li>Chrome extensions &amp; desktop tools</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="services-cta">
+          <p>Not sure what you need? Let's talk about your idea and figure it out together.</p>
+          <a href="#contact" class="btn btn-primary">Get a Free Consultation <ion-icon name="arrow-forward-outline"></ion-icon></a>
+        </div>
+
+        <!-- Technologies -->
+        <h2 class="section-title" style="margin-top: 60px;">Technologies I Use</h2>
+        <div class="section-subtitle-line"></div>
+        <div class="skills-grid">
+          <div class="skill-item"><img src="/assets/images/skills/php.png" alt="PHP" title="PHP"></div>
+          <div class="skill-item"><img src="/assets/images/skills/js.png" alt="JavaScript" title="JavaScript"></div>
+          <div class="skill-item"><img src="/assets/images/skills/laravel.png" alt="Laravel" title="Laravel"></div>
+          <div class="skill-item"><img src="/assets/images/skills/wp.png" alt="WordPress" title="WordPress"></div>
+          <div class="skill-item"><img src="/assets/images/skills/flutter.png" alt="Flutter" title="Flutter"></div>
+          <div class="skill-item"><img src="/assets/images/skills/css3.png" alt="CSS3" title="CSS3"></div>
+          <div class="skill-item"><img src="/assets/images/skills/html5.png" alt="HTML5" title="HTML5"></div>
+          <div class="skill-item"><img src="/assets/images/skills/photoshop.png" alt="Adobe Photoshop" title="Adobe Photoshop"></div>
+          <div class="skill-item"><img src="/assets/images/skills/after-effects.png" alt="Adobe After Effects" title="Adobe After Effects"></div>
+          <div class="skill-item"><img src="/assets/images/skills/illustrator.png" alt="Adobe Illustrator" title="Adobe Illustrator"></div>
+          <div class="skill-item"><img src="/assets/images/skills/canva.png" alt="Canva" title="Canva"></div>
+          <div class="skill-item"><img src="/assets/images/skills/capcut.png" alt="CapCut" title="CapCut"></div>
+          <div class="skill-item"><img src="/assets/images/skills/docker.png" alt="Docker" title="Docker"></div>
+          <div class="skill-item"><img src="/assets/images/skills/mysql.png" alt="MySQL" title="MySQL"></div>
+          <div class="skill-item"><img src="/assets/images/skills/electron.png" alt="Electron" title="Electron"></div>
+          <div class="skill-item"><img src="/assets/images/skills/nginx.png" alt="Nginx" title="Nginx"></div>
+          <div class="skill-item"><img src="/assets/images/skills/nodejs.png" alt="Node.js" title="Node.js"></div>
+          <div class="skill-item"><img src="/assets/images/skills/react.png" alt="React" title="React"></div>
+          <div class="skill-item"><img src="/assets/images/skills/typescript.png" alt="TypeScript" title="TypeScript"></div>
+          <div class="skill-item"><img src="/assets/images/skills/aws.png" alt="AWS" title="AWS"></div>
+          <div class="skill-item"><img src="/assets/images/skills/cloudflare.png" alt="Cloudflare" title="Cloudflare"></div>
+          <div class="skill-item"><img src="/assets/images/skills/python.png" alt="Python" title="Python"></div>
+          <div class="skill-item"><img src="/assets/images/skills/n8n.svg" alt="n8n" title="n8n"></div>
+          <div class="skill-item"><img src="/assets/images/skills/zapier.svg" alt="Zapier" title="Zapier"></div>
+          <div class="skill-item"><img src="/assets/images/skills/shopify.svg" alt="Shopify" title="Shopify"></div>
+          <div class="skill-item"><img src="/assets/images/skills/gamemaker.svg" alt="Game Maker Studio" title="Game Maker Studio"></div>
+          <div class="skill-item"><img src="/assets/images/skills/blender.svg" alt="Blender" title="Blender"></div>
+          <div class="skill-item"><img src="/assets/images/skills/unity.svg" alt="Unity" title="Unity"></div>
+          <div class="skill-item"><img src="/assets/images/skills/openclaw.png" alt="OpenClaw" title="OpenClaw"></div>
+          <div class="skill-item"><img src="/assets/images/skills/godot.svg" alt="Godot" title="Godot"></div>
+          <div class="skill-item"><img src="/assets/images/skills/csharp.svg" alt="C#" title="C#"></div>
+          <div class="skill-item"><img src="/assets/images/skills/dart.svg" alt="Dart" title="Dart"></div>
+          <div class="skill-item"><img src="/assets/images/skills/jquery.svg" alt="jQuery" title="jQuery"></div>
+          <div class="skill-item"><img src="/assets/images/skills/bootstrap.svg" alt="Bootstrap" title="Bootstrap"></div>
+          <div class="skill-item"><img src="/assets/images/skills/tailwindcss.svg" alt="Tailwind CSS" title="Tailwind CSS"></div>
+          <div class="skill-item"><img src="/assets/images/skills/apache.svg" alt="Apache" title="Apache"></div>
+          <div class="skill-item"><img src="/assets/images/skills/mariadb.svg" alt="MariaDB" title="MariaDB"></div>
+          <div class="skill-item"><img src="/assets/images/skills/postgresql.svg" alt="PostgreSQL" title="PostgreSQL"></div>
+          <div class="skill-item"><img src="/assets/images/skills/redis.svg" alt="Redis" title="Redis"></div>
+          <div class="skill-item"><img src="/assets/images/skills/git.svg" alt="Git" title="Git"></div>
+          <div class="skill-item"><img src="/assets/images/skills/linux.svg" alt="Linux" title="Linux"></div>
+          <div class="skill-item"><img src="/assets/images/skills/bash.svg" alt="Bash" title="Bash"></div>
+          <div class="skill-item"><img src="/assets/images/skills/proxmox.svg" alt="Proxmox VE" title="Proxmox VE"></div>
+          <div class="skill-item"><img src="/assets/images/skills/vmware.svg" alt="VMware" title="VMware"></div>
+          <div class="skill-item"><img src="/assets/images/skills/terraform.svg" alt="Terraform" title="Terraform"></div>
+          <div class="skill-item"><img src="/assets/images/skills/ansible.svg" alt="Ansible" title="Ansible"></div>
+          <div class="skill-item"><img src="/assets/images/skills/pfsense.svg" alt="pfSense" title="pfSense"></div>
+          <div class="skill-item"><img src="/assets/images/skills/wireguard.svg" alt="WireGuard" title="WireGuard"></div>
+          <div class="skill-item"><img src="/assets/images/skills/openvpn.svg" alt="OpenVPN" title="OpenVPN"></div>
+          <div class="skill-item"><img src="/assets/images/skills/letsencrypt.svg" alt="Certbot / Let's Encrypt" title="Certbot / Let's Encrypt"></div>
+          <div class="skill-item"><img src="/assets/images/skills/grafana.svg" alt="Grafana" title="Grafana"></div>
+          <div class="skill-item"><img src="/assets/images/skills/prometheus.svg" alt="Prometheus" title="Prometheus"></div>
+          <div class="skill-item"><img src="/assets/images/skills/uptimekuma.svg" alt="Uptime Kuma" title="Uptime Kuma"></div>
+          <div class="skill-item"><img src="/assets/images/skills/netdata.svg" alt="Netdata" title="Netdata"></div>
+          <div class="skill-item"><img src="/assets/images/skills/wireshark.svg" alt="Wireshark" title="Wireshark"></div>
+          <div class="skill-item"><img src="/assets/images/skills/burpsuite.svg" alt="Burp Suite" title="Burp Suite"></div>
+          <div class="skill-item"><img src="/assets/images/skills/googleads.svg" alt="Google Ads" title="Google Ads"></div>
+          <div class="skill-item"><img src="/assets/images/skills/meta.svg" alt="Meta Ads" title="Meta Ads"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="section-subtitle-line"></div>
+        <div class="process-grid">
+
+          <div class="process-step">
+            <div class="process-number">01</div>
+            <h3 class="process-title">Consult</h3>
+            <p class="process-desc">Tell me about your idea. We'll discuss your goals, target audience, features, and timeline to create a clear project plan.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="process-number">02</div>
+            <h3 class="process-title">Design</h3>
+            <p class="process-desc">I'll create mockups and prototypes so you can see exactly how your project will look and feel before any code is written.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="process-number">03</div>
+            <h3 class="process-title">Build</h3>
+            <p class="process-desc">Your project comes to life with clean, scalable code. You'll get regular updates and can review progress throughout.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="process-number">04</div>
+            <h3 class="process-title">Launch</h3>
+            <p class="process-desc">After testing and your final approval, we go live. I also provide post-launch support to ensure everything runs smoothly.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS / RESULTS -->
+    <section class="section section-alt" id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Proven Results</h2>
+        <div class="section-subtitle-line"></div>
+        <div class="results-grid">
+
+          <div class="result-card">
+            <div class="result-number">60+</div>
+            <h3 class="result-label">Projects Delivered</h3>
+            <p class="result-desc">From small business websites to complex SaaS platforms, each project delivered on time and on budget.</p>
+          </div>
+
+          <div class="result-card">
+            <div class="result-number">20+</div>
+            <h3 class="result-label">Happy Clients</h3>
+            <p class="result-desc">Businesses across Philippines, Australia, Canada, and the USA trust me with their digital presence.</p>
+          </div>
+
+          <div class="result-card">
+            <div class="result-number" id="years-results">7+</div>
+            <h3 class="result-label">Years in the Industry</h3>
+            <p class="result-desc">Full-stack development experience spanning web, mobile, desktop, and game development.</p>
+          </div>
+
+          <div class="result-card">
+            <div class="result-number">24hr</div>
+            <h3 class="result-label">Response Time</h3>
+            <p class="result-desc">Every inquiry gets a response within 24 hours. Your project matters and deserves quick attention.</p>
+          </div>
+
+        </div>
+
+        <!-- Client logos / sample projects -->
+        <h2 class="section-title" style="margin-top: 60px;">Recent Work</h2>
+        <div class="section-subtitle-line"></div>
+        <p class="showcase-note">Click a project to visit the live site.</p>
+        <div class="showcase-grid">
+          <a href="https://rechsteiner.ca/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/rechsteiner.jpg" alt="Rechsteiner" loading="lazy"><span>Rechsteiner <small>rechsteiner.ca</small></span></a>
+          <a href="https://grant-transformers.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/grant.jpg" alt="Grant Transformers" loading="lazy"><span>Grant Transformers <small>grant-transformers.com.au</small></span></a>
+          <a href="https://floscale.ai/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/floscale.png" alt="Floscale AI" loading="lazy"><span>Floscale AI <small>floscale.ai</small></span></a>
+          <a href="https://moretonbayapartments.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/moretonbay.jpg" alt="Moreton Bay Apartments" loading="lazy"><span>Moreton Bay Apartments <small>moretonbayapartments.com.au</small></span></a>
+          <a href="https://rclprojects.ca/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/rclprojects.jpg" alt="RCL Projects" loading="lazy"><span>RCL Projects <small>rclprojects.ca</small></span></a>
+          <a href="/chrome-extensions/" class="showcase-item"><img src="/assets/images/portfolio/chrome-extensions.jpg" alt="Chrome Extensions" loading="lazy"><span>Chrome Extensions <small>Chrome Web Store</small></span></a>
+        </div>
+        <details class="showcase-more">
+          <summary class="btn btn-outline">Show 61 more projects <ion-icon name="chevron-down-outline"></ion-icon></summary>
+          <div class="showcase-grid">
+            <a href="https://siftin.io/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/siftin.png" alt="Siftin IO" loading="lazy"><span>Siftin IO <small>siftin.io</small></span></a>
+            <a href="https://hoana.cc/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/hoana.png" alt="Hoana" loading="lazy"><span>Hoana <small>hoana.cc</small></span></a>
+            <a href="https://impressionablekids.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/impressionablekids.png" alt="Impressionable Kids" loading="lazy"><span>Impressionable Kids <small>impressionablekids.com.au</small></span></a>
+            <a href="https://chromewebstore.google.com/detail/browser-locker/maolicpkidohgkhhbfcdbkfbfpahfhmc" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/browser-locker.png" alt="Browser Locker" loading="lazy"><span>Browser Locker <small>Chrome Web Store</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/keylogger.png" alt="Browser Keylogger" loading="lazy"><span>Browser Keylogger <small>Applications</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/spottr.png" alt="Spottr" loading="lazy"><span>Spottr <small>Applications</small></span></div>
+            <a href="https://www.lyfemarketing.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/lyfe.jpg" alt="Lyfe Marketing" loading="lazy"><span>Lyfe Marketing <small>lyfemarketing.com</small></span></a>
+            <a href="https://noteandaccord.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/noteandaccord.jpg" alt="Note & Accord" loading="lazy"><span>Note & Accord <small>noteandaccord.com</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/askbible.jpg" alt="Ask Bible .net" loading="lazy"><span>Ask Bible .net <small>Web development</small></span></div>
+            <a href="https://skaistumarituali.lv/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/skaistumarituali.jpg" alt="Skaistuma Rituali .lv" loading="lazy"><span>Skaistuma Rituali .lv <small>skaistumarituali.lv</small></span></a>
+            <a href="https://cashforyourhouse.co.za/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/cash.jpg" alt="Cash For Your House .co.za" loading="lazy"><span>Cash For Your House .co.za <small>cashforyourhouse.co.za</small></span></a>
+            <a href="https://madam.gent/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/madam.jpg" alt="Madam .gent" loading="lazy"><span>Madam .gent <small>madam.gent</small></span></a>
+            <a href="https://swifthomes.co.za/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/swift.png" alt="Swift" loading="lazy"><span>Swift <small>swifthomes.co.za</small></span></a>
+            <a href="https://verseperfume.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/verseperfume.jpg" alt="Verse Perfume" loading="lazy"><span>Verse Perfume <small>verseperfume.com</small></span></a>
+            <a href="https://aiscalerz.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/aiscalerz.png" alt="AI Scalerz" loading="lazy"><span>AI Scalerz <small>aiscalerz.com</small></span></a>
+            <a href="https://www.numberc.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/numberc.jpg" alt="Number C" loading="lazy"><span>Number C <small>numberc.com</small></span></a>
+            <a href="https://daijunconsulting.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/daijun.png" alt="Daijun Consulting" loading="lazy"><span>Daijun Consulting <small>daijunconsulting.com</small></span></a>
+            <a href="https://www.crystaldripp.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/crystaldripp.jpg" alt="Crystal Dripp" loading="lazy"><span>Crystal Dripp <small>crystaldripp.com</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/enjoi.png" alt="Enjoi" loading="lazy"><span>Enjoi <small>Web design</small></span></div>
+            <a href="https://sieradia.nl/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/sieradia.jpg" alt="Sieradia .nl" loading="lazy"><span>Sieradia .nl <small>sieradia.nl</small></span></a>
+            <a href="https://growthmaximizer.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/growth.png" alt="GrowthMaximizer" loading="lazy"><span>GrowthMaximizer <small>growthmaximizer.com</small></span></a>
+            <a href="https://dorlosleep.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/dorlo.jpg" alt="Dorlo Sleep" loading="lazy"><span>Dorlo Sleep <small>dorlosleep.com</small></span></a>
+            <a href="https://www.sortitout.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/sortitout.png" alt="Sort It Out" loading="lazy"><span>Sort It Out <small>sortitout.com</small></span></a>
+            <a href="https://www.gcodeshop.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/gcode.jpg" alt="GCode Shop" loading="lazy"><span>GCode Shop <small>gcodeshop.com</small></span></a>
+            <a href="https://exitmaximizer.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/exit.jpg" alt="Exit Maximizer .com" loading="lazy"><span>Exit Maximizer .com <small>exitmaximizer.com</small></span></a>
+            <a href="https://nyverawellness.com/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/nyvera.jpg" alt="Nyvera Wellness" loading="lazy"><span>Nyvera Wellness <small>nyverawellness.com</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/breesk.png" alt="Breesk" loading="lazy"><span>Breesk <small>Graphic Design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/brewy.png" alt="Brewy" loading="lazy"><span>Brewy <small>Graphic Design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/csc.jpg" alt="Civil Service Reviewer" loading="lazy"><span>Civil Service Reviewer <small>Applications</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/cinnabar.jpg" alt="Cinnabar Games" loading="lazy"><span>Cinnabar Games <small>Applications</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/clickeys.png" alt="Clickeys" loading="lazy"><span>Clickeys <small>Applications</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/tagay.jpg" alt="Tagay Dares" loading="lazy"><span>Tagay Dares <small>Applications</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/peo.jpg" alt="PEO" loading="lazy"><span>PEO <small>Applications</small></span></div>
+            <a href="https://freelivingprop.co.za/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/free living.jpg" alt="Free Living Prop .co.za" loading="lazy"><span>Free Living Prop .co.za <small>freelivingprop.co.za</small></span></a>
+            <a href="https://kvell.net/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/kvell.jpg" alt="Kvell .net" loading="lazy"><span>Kvell .net <small>kvell.net</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/linkedconversion.jpg" alt="Linked Conversions .com" loading="lazy"><span>Linked Conversions .com <small>Web development</small></span></div>
+            <a href="https://njvrattorneys.co.za/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/njvr.jpg" alt="NJVR Attorneys .co.za" loading="lazy"><span>NJVR Attorneys .co.za <small>njvrattorneys.co.za</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/riverview.jpg" alt="Riverview Estates .com.au" loading="lazy"><span>Riverview Estates .com.au <small>Web development</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/kawasan.png" alt="Kawasan" loading="lazy"><span>Kawasan <small>Graphic Design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/north.png" alt="North" loading="lazy"><span>North <small>Graphic Design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/permejo.png" alt="Permejo" loading="lazy"><span>Permejo <small>Graphic Design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/easyvend.jpg" alt="Easy Vend" loading="lazy"><span>Easy Vend <small>Web design</small></span></div>
+            <a href="https://mediterraneanfoods.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/medi.jpg" alt="Mediterranean Foods .com.au" loading="lazy"><span>Mediterranean Foods .com.au <small>mediterraneanfoods.com.au</small></span></a>
+            <a href="https://cch.care/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/cch.jpg" alt="CCH .care" loading="lazy"><span>CCH .care <small>cch.care</small></span></a>
+            <a href="https://www.ddmilkportal.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/dd.jpg" alt="DD Milk Portal .com.au" loading="lazy"><span>DD Milk Portal .com.au <small>ddmilkportal.com.au</small></span></a>
+            <a href="https://everclearspringwater.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/everclear.jpg" alt="Everclear Sprint water .com.au" loading="lazy"><span>Everclear Sprint water .com.au <small>everclearspringwater.com.au</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/asiatic.jpg" alt="Asiatic Importers .com.au" loading="lazy"><span>Asiatic Importers .com.au <small>Web design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/milk plus.jpg" alt="Milk Plus More .com.au" loading="lazy"><span>Milk Plus More .com.au <small>Web design</small></span></div>
+            <a href="https://peninsuladairies.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/peninsula dairies.jpg" alt="Peninsula Dairies .com.au" loading="lazy"><span>Peninsula Dairies .com.au <small>peninsuladairies.com.au</small></span></a>
+            <a href="https://smsfoods.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/sms foods.jpg" alt="SMS Foods .com.au" loading="lazy"><span>SMS Foods .com.au <small>smsfoods.com.au</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/city bread.jpg" alt="City Bread .com.au" loading="lazy"><span>City Bread .com.au <small>Web design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/mj nolan.jpg" alt="MJ Nolan .com.au" loading="lazy"><span>MJ Nolan .com.au <small>Web design</small></span></div>
+            <a href="https://www.federationdairy.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/federation dairy.jpg" alt="Federation Dairy .com.au" loading="lazy"><span>Federation Dairy .com.au <small>federationdairy.com.au</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/sydney bread.jpg" alt="Sydney Bread .com.au" loading="lazy"><span>Sydney Bread .com.au <small>Web design</small></span></div>
+            <a href="https://www.topendsoftdrinks.com.au/" target="_blank" rel="noopener" class="showcase-item"><img src="/assets/images/portfolio/top end.jpg" alt="Top End Softdrinks .com.au" loading="lazy"><span>Top End Softdrinks .com.au <small>topendsoftdrinks.com.au</small></span></a>
+            <div class="showcase-item"><img src="/assets/images/portfolio/tct.jpg" alt="TCTPas .com" loading="lazy"><span>TCTPas .com <small>Web development</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/ausdum.jpg" alt="Ausdum .com" loading="lazy"><span>Ausdum .com <small>Web development</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/fun.png" alt="Fun Facts" loading="lazy"><span>Fun Facts <small>Graphic Design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/ig.png" alt="IG Slider" loading="lazy"><span>IG Slider <small>Graphic Design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/simple.png" alt="Simple" loading="lazy"><span>Simple <small>Graphic design</small></span></div>
+            <div class="showcase-item"><img src="/assets/images/portfolio/snn.png" alt="SNN" loading="lazy"><span>SNN <small>Graphic design</small></span></div>
+          </div>
+          <button type="button" class="btn btn-outline showcase-less" onclick="const d=this.parentElement;d.open=false;d.scrollIntoView({block:'center'})">Show less <ion-icon name="chevron-up-outline"></ion-icon></button>
+        </details>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="section-subtitle-line"></div>
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-question" data-faq-toggle>
+              <span>How much does a website cost?</span>
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </button>
+            <div class="faq-answer">
+              <p>Every project is different. A simple business website might start around P10,000, while a complex web application can be P50,000+. I'll give you a clear, no-surprise quote after our free consultation.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" data-faq-toggle>
+              <span>How long does a project take?</span>
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </button>
+            <div class="faq-answer">
+              <p>A basic website can be done in 1-2 weeks. Web applications and mobile apps typically take 4-8 weeks depending on complexity. I'll provide a realistic timeline during our initial consultation.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" data-faq-toggle>
+              <span>Do you offer post-launch support?</span>
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! I offer ongoing maintenance and support packages. After launch, I'll make sure everything runs smoothly and help you with updates, security patches, and new features.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" data-faq-toggle>
+              <span>What technologies do you use?</span>
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </button>
+            <div class="faq-answer">
+              <p>I use modern, industry-standard technologies: PHP/Laravel for backends, JavaScript/Node.js for full-stack, Flutter for mobile apps, WordPress for CMS sites, and more. I choose the best tech for each project's needs.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" data-faq-toggle>
+              <span>Can you work with clients outside the Philippines?</span>
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </button>
+            <div class="faq-answer">
+              <p>Absolutely! I've worked with clients in Australia, Canada, and the USA. I'm comfortable with remote collaboration and can adjust to your timezone for meetings.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" data-faq-toggle>
+              <span>What if I don't know exactly what I need?</span>
+              <ion-icon name="chevron-down-outline"></ion-icon>
+            </button>
+            <div class="faq-answer">
+              <p>That's perfectly fine! Many clients come with just an idea. During our free consultation, I'll help you define requirements, suggest the right approach, and create a plan that fits your goals and budget.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / LEAD FORM -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info-col">
+            <h2 class="section-title">Start Your Project</h2>
+            <div class="section-subtitle-line"></div>
+            <p class="contact-lead-text">Have an idea for a website, app, or custom system? Tell me about it and I'll get back to you within 24 hours with a free consultation.</p>
+
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <ion-icon name="mail-outline"></ion-icon>
+                <div>
+                  <span class="contact-detail-label">Email</span>
+                  <a href="mailto:rai@abcede.dev">rai@abcede.dev</a>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <ion-icon name="call-outline"></ion-icon>
+                <div>
+                  <span class="contact-detail-label">Phone</span>
+                  <a href="tel:+639760023670">+63 976 0023 670</a>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <ion-icon name="location-outline"></ion-icon>
+                <div>
+                  <span class="contact-detail-label">Location</span>
+                  <span>Cagayan de Oro City, Philippines</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="contact-social">
+              <li><a href="https://www.facebook.com/raiddto/" target="_blank" title="Facebook"><ion-icon name="logo-facebook"></ion-icon></a></li>
+              <li><a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank" title="Google Play Store"><ion-icon name="logo-google-playstore"></ion-icon></a></li>
+              <li><a href="/chrome-extensions/" title="Chrome Extensions" aria-label="Chrome Extensions"><ion-icon name="logo-chrome"></ion-icon></a></li>
+              <li><a href="https://www.onlinejobs.ph/jobseekers/info/683689" target="_blank" title="OnlineJobs.ph"><ion-icon name="earth-outline"></ion-icon></a></li>
+              <li><a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank" title="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+            </ul>
+          </div>
+
+          <div class="contact-form-col">
+            <form class="lead-form" id="leadForm">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="Juan Dela Cruz">
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="juan@example.com">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="project-type">Project Type</label>
+                  <select id="project-type" name="project-type" required>
+                    <option value="" disabled selected>Select a type</option>
+                    <option value="Website">Website</option>
+                    <option value="Web Application">Web Application</option>
+                    <option value="Mobile App">Mobile App</option>
+                    <option value="Custom System">Custom System</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="budget">Estimated Budget</label>
+                  <select id="budget" name="budget">
+                    <option value="" disabled selected>Select range</option>
+                    <option value="Under P10,000">Under P10,000</option>
+                    <option value="P10,000 - P25,000">P10,000 - P25,000</option>
+                    <option value="P25,000 - P50,000">P25,000 - P50,000</option>
+                    <option value="P50,000 - P100,000">P50,000 - P100,000</option>
+                    <option value="P100,000+">P100,000+</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="message">Tell Me About Your Project</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Describe your idea, goals, features you need, timeline..."></textarea>
+              </div>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtqm-kxcuLz3qb5"></div>
+              <button type="submit" class="btn btn-primary btn-submit">
+                <ion-icon name="send-outline"></ion-icon> Send Project Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <ion-icon name="chevron-up-outline"></ion-icon>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <p>&copy; <span id="current-year"></span> Ryan Abcede. All rights reserved.</p>
+      </div>
+      <ul class="footer-social">
+        <li><a href="https://www.facebook.com/raiddto/" target="_blank" title="Facebook"><ion-icon name="logo-facebook"></ion-icon></a></li>
+        <li><a href="https://play.google.com/store/apps/dev?id=4738230515580449277" target="_blank" title="Google Play Store"><ion-icon name="logo-google-playstore"></ion-icon></a></li>
+        <li><a href="/chrome-extensions/" title="Chrome Extensions" aria-label="Chrome Extensions"><ion-icon name="logo-chrome"></ion-icon></a></li>
+        <li><a href="https://www.onlinejobs.ph/jobseekers/info/683689" target="_blank" title="OnlineJobs.ph"><ion-icon name="earth-outline"></ion-icon></a></li>
+        <li><a href="https://www.linkedin.com/in/ryan-abcede-a054402bb/" target="_blank" title="LinkedIn"><ion-icon name="logo-linkedin"></ion-icon></a></li>
+      </ul>
+      <div class="footer-visits">
+        <a href="https://hits.sh/raiabcede.github.io/"><img alt="Hits" src="https://hits.sh/raiabcede.github.io.svg"/></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const years = new Date().getFullYear() - 2016;
+    document.getElementById('years-experience').textContent = (years - 1) + '+';
+    document.getElementById('years-results').textContent = (years - 1) + '+';
+  </script>
+  <script>
+    const now = new Date();
+    document.getElementById('current-year').textContent = now.getFullYear();
+
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Custom select dropdowns
+    document.querySelectorAll('.lead-form select').forEach(select => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'custom-select';
+
+      const trigger = document.createElement('div');
+      trigger.className = 'custom-select-trigger placeholder';
+      const placeholder = select.querySelector('option[disabled][selected]');
+      trigger.textContent = placeholder ? placeholder.textContent : '';
+
+      const optionsList = document.createElement('div');
+      optionsList.className = 'custom-select-options';
+
+      select.querySelectorAll('option:not([disabled])').forEach(option => {
+        const item = document.createElement('div');
+        item.className = 'custom-select-option';
+        item.textContent = option.textContent;
+        item.dataset.value = option.value;
+        item.addEventListener('click', () => {
+          select.value = option.value;
+          trigger.textContent = option.textContent;
+          trigger.classList.remove('placeholder');
+          optionsList.querySelectorAll('.custom-select-option').forEach(o => o.classList.remove('selected'));
+          item.classList.add('selected');
+          wrapper.classList.remove('open');
+        });
+        optionsList.appendChild(item);
+      });
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.custom-select.open').forEach(s => {
+          if (s !== wrapper) s.classList.remove('open');
+        });
+        wrapper.classList.toggle('open');
+      });
+
+      select.parentNode.insertBefore(wrapper, select);
+      wrapper.appendChild(select);
+      wrapper.appendChild(trigger);
+      wrapper.appendChild(optionsList);
+    });
+
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.custom-select.open').forEach(s => s.classList.remove('open'));
+    });
+
+    // Lead form - posts to the Cloudflare Worker (worker/), which verifies Turnstile then forwards to FormSubmit.
+    const LEAD_ENDPOINT = 'https://lead-form.raiabcede.workers.dev';
+    document.getElementById('leadForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = this;
+      const btn = form.querySelector('.btn-submit');
+      const original = btn.innerHTML;
+      const data = new FormData(form);
+      data.append('_subject', 'Project Inquiry: ' + data.get('project-type') + ' - ' + data.get('name'));
+      data.append('_replyto', data.get('email'));
+      data.append('_template', 'table');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch(LEAD_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: data
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        form.querySelectorAll('.custom-select-trigger').forEach(t => {
+          t.textContent = t.parentNode.querySelector('option[disabled]').textContent;
+          t.classList.add('placeholder');
+        });
+        btn.textContent = 'Sent! I\'ll reply within 24 hours.';
+        if (window.turnstile) turnstile.reset();
+        setTimeout(() => { btn.innerHTML = original; btn.disabled = false; }, 5000);
+      } catch (err) {
+        btn.innerHTML = original;
+        btn.disabled = false;
+        if (window.turnstile) turnstile.reset();
+        alert('Could not send. Please email rai@abcede.dev directly.');
+      }
+    });
+
+    // FAQ toggle
+    document.querySelectorAll('[data-faq-toggle]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const item = this.closest('.faq-item');
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item.active').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+  </script>
+  <script src="/assets/js/script.js"></script>
+  <script src="/assets/js/elias.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+name = "rai-proxy"
+main = "index.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "rai.abcede.dev", custom_domain = true }]

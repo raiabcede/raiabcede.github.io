@@ -57,12 +57,17 @@
 
   // The letter: each promise typed out, stamped, sealed in an envelope, then the next sheet arrives
   const pad = hero.querySelector('[data-letter]');
-  const MESSAGES = [
-    'I will reply to your message within 24 hours, every time.',
-    'I will show you mockups before a single line of code is written.',
-    'I will build it clean, fast, and ready to grow with you.',
-    'I will stay after launch to keep everything running smoothly.'
-  ];
+  // A page can set window.EA_LETTER to change any of these
+  const L = Object.assign({
+    eyebrow: 'A note to your project', greeting: 'Dear client,', sealed: 'Sealed for your project', postmark: 'Launch',
+    messages: [
+      'I will reply to your message within 24 hours, every time.',
+      'I will show you mockups before a single line of code is written.',
+      'I will build it clean, fast, and ready to grow with you.',
+      'I will stay after launch to keep everything running smoothly.'
+    ]
+  }, window.EA_LETTER);
+  const MESSAGES = L.messages;
   const pad2 = n => String(n).padStart(2, '0');
   const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
   let visible = true;
@@ -75,9 +80,9 @@
 
   function sheet(i) {
     pad.innerHTML = `<div class="ea-sheet">
-      <p class="ea-eyebrow">A note to your project</p>
+      <p class="ea-eyebrow">${L.eyebrow}</p>
       <span class="ea-stamp">Signed &amp; sent</span>
-      <p class="ea-greeting">Dear client,</p>
+      <p class="ea-greeting">${L.greeting}</p>
       <p class="ea-field"></p>
       <p class="ea-meta">Promise ${pad2(i + 1)} / ${pad2(MESSAGES.length)}</p></div>`;
     return { field: pad.querySelector('.ea-field'), stamp: pad.querySelector('.ea-stamp') };
@@ -99,10 +104,10 @@
       await wait(800);
       const date = tomorrow();
       pad.innerHTML = `<div class="ea-envelope-view">
-        <p class="ea-eyebrow">Sealed for your project · ${date}</p>
+        <p class="ea-eyebrow">${L.sealed} · ${date}</p>
         <span class="ea-envelope"><span class="ea-env-letter"></span><span class="ea-env-side ea-env-left"></span>
           <span class="ea-env-side ea-env-right"></span><span class="ea-env-bottom"></span><span class="ea-env-flap"></span>
-          <span class="ea-seal">R</span><span class="ea-postmark"><span>Launch</span><b>${date}</b></span></span></div>`;
+          <span class="ea-seal">R</span><span class="ea-postmark"><span>${L.postmark}</span><b>${date}</b></span></span></div>`;
       await wait(4800);
     }
   }

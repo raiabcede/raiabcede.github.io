@@ -1,7 +1,7 @@
 // Verifies Turnstile, then emails the lead via Cloudflare Email Sending (send_email binding in wrangler.toml).
 // FormSubmit was dropped: it rate-limits (429) Cloudflare Worker IPs.
 // Secret lives in Cloudflare: `npx wrangler secret put TURNSTILE_SECRET`
-const ALLOWED = ['https://abcede.dev', 'https://www.abcede.dev', 'https://raiabcede.github.io'];
+const ALLOWED = ['https://abcede.dev', 'https://rai.abcede.dev', 'https://www.abcede.dev', 'https://raiabcede.github.io'];
 const TO = 'rai@abcede.dev';
 const FROM = { email: 'leads@abcede.dev', name: 'abcede.dev lead form' };
 const FIELDS = ['name', 'email', 'project-type', 'budget', 'message'];
